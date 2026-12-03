@@ -14,7 +14,7 @@
 //  limitations under the License.
 import Foundation
 
-/** One movement on the portal wallet: what it was for, who caused it, and how much money it moved. */
+/** One movement on the portal wallet or its bonus balance: what it was for, who caused it, and how much money it moved. */
 public struct OperationDto: Sendable, Codable, Hashable {
 
     /** When the movement was booked, in the portal time zone - the same zone the `startDate` and `endDate`  filters are read in, so the two do line up here. */
@@ -31,10 +31,14 @@ public struct OperationDto: Sendable, Codable, Hashable {
     public var quantity: Int?
     /** The currency `credit` and `debit` are expressed in, as a three-letter ISO 4217 code. It is the accounting  currency of the wallet, which need not be the currency the subscription is priced in. */
     public var currency: String?
-    /** The amount that went into the wallet. It is `0` on a movement that only took money out, so the pair of  `credit` and `debit` is what shows which way the money went; the `credit` and `debit` filters of the  operation select the two directions by exactly this. */
+    /** The whole amount that came in - a top-up, a refund or a bonus credit. It is `0` on a movement that only took  money out, so the pair of `credit` and `debit` is what shows which way the money went; the `credit` and `debit`  filters of the operation select the two directions by exactly this. `sources` gives the part on the bonus. */
     public var credit: Double?
-    /** The amount that was taken out of the wallet, `0` on a movement that put money in. */
+    /** The whole amount that went out - from the wallet money and the bonus together, or an expired bonus - and `0` on  a movement that put money in. `sources` gives the part on the bonus. */
     public var debit: Double?
+    /** Whether the AI operation ran on the portal's own provider key. */
+    public var byok: Bool?
+    /** The AI provider that ran the operation; `null` when it was not recorded. */
+    public var provider: String?
     /** What the AI provider charged for the whole `quantity` of an AI tools or AI search charge, as the billing  service recorded it - the provider's side of the same operation `debit` bills the portal for. It is `null`  on any other movement, and on an AI charge recorded without a provider cost. */
     public var cost: Double?
     /** Who caused the movement, as the billing service records them - an internal name, which is what the  `participantName` filter matches on. Show `participantDisplayName` instead. */
@@ -49,10 +53,12 @@ public struct OperationDto: Sendable, Codable, Hashable {
     public var sourceId: String?
     /** The tokens an AI operation consumed, broken down by kind - prompt, completion, cache reads and writes,  reasoning, images. It is `null` on any movement that is not an AI charge, and on an AI charge the billing  service recorded without token counts. */
     public var tokenUsage: OperationTokenUsageDto?
-    /** What kind of movement this is - a payment, a charge, a refund, a correction. It is what the `type` filter  matches on, and `Unknown` covers a movement the billing service reported under a kind this build does not  recognise. */
+    /** Which sub-accounts of the portal the amount was taken from or put on, and how much fell on each - one charge  may be paid partly from the bonuses and partly from the money paid into the wallet. It is `null` on a movement  the accounting service reported without the split. */
+    public var sources: [OperationSourceDto]?
+    /** What kind of movement this is - a payment, a charge, a refund, a correction, a bonus credit or a bonus  expiration. It is what the `type` filter matches on, and `Unknown` covers a movement the billing service reported under a kind this build does not  recognise. */
     public var type: OperationType?
 
-    public init(date: ApiDateTime? = nil, service: String? = nil, description: String? = nil, details: String? = nil, serviceUnit: String? = nil, quantity: Int? = nil, currency: String? = nil, credit: Double? = nil, debit: Double? = nil, cost: Double? = nil, participantName: String? = nil, participantDisplayName: String? = nil, sourceType: String? = nil, sourceTitle: String? = nil, sourceId: String? = nil, tokenUsage: OperationTokenUsageDto? = nil, type: OperationType? = nil) {
+    public init(date: ApiDateTime? = nil, service: String? = nil, description: String? = nil, details: String? = nil, serviceUnit: String? = nil, quantity: Int? = nil, currency: String? = nil, credit: Double? = nil, debit: Double? = nil, byok: Bool? = nil, provider: String? = nil, cost: Double? = nil, participantName: String? = nil, participantDisplayName: String? = nil, sourceType: String? = nil, sourceTitle: String? = nil, sourceId: String? = nil, tokenUsage: OperationTokenUsageDto? = nil, sources: [OperationSourceDto]? = nil, type: OperationType? = nil) {
         self.date = date
         self.service = service
         self.description = description
@@ -62,6 +68,8 @@ public struct OperationDto: Sendable, Codable, Hashable {
         self.currency = currency
         self.credit = credit
         self.debit = debit
+        self.byok = byok
+        self.provider = provider
         self.cost = cost
         self.participantName = participantName
         self.participantDisplayName = participantDisplayName
@@ -69,6 +77,7 @@ public struct OperationDto: Sendable, Codable, Hashable {
         self.sourceTitle = sourceTitle
         self.sourceId = sourceId
         self.tokenUsage = tokenUsage
+        self.sources = sources
         self.type = type
     }
 
@@ -82,6 +91,8 @@ public struct OperationDto: Sendable, Codable, Hashable {
         case currency
         case credit
         case debit
+        case byok
+        case provider
         case cost
         case participantName
         case participantDisplayName
@@ -89,6 +100,7 @@ public struct OperationDto: Sendable, Codable, Hashable {
         case sourceTitle
         case sourceId
         case tokenUsage
+        case sources
         case type
     }
 
@@ -105,6 +117,8 @@ public struct OperationDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(currency, forKey: .currency)
         try container.encodeIfPresent(credit, forKey: .credit)
         try container.encodeIfPresent(debit, forKey: .debit)
+        try container.encodeIfPresent(byok, forKey: .byok)
+        try container.encodeIfPresent(provider, forKey: .provider)
         try container.encodeIfPresent(cost, forKey: .cost)
         try container.encodeIfPresent(participantName, forKey: .participantName)
         try container.encodeIfPresent(participantDisplayName, forKey: .participantDisplayName)
@@ -112,6 +126,7 @@ public struct OperationDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(sourceTitle, forKey: .sourceTitle)
         try container.encodeIfPresent(sourceId, forKey: .sourceId)
         try container.encodeIfPresent(tokenUsage, forKey: .tokenUsage)
+        try container.encodeIfPresent(sources, forKey: .sources)
         try container.encodeIfPresent(type, forKey: .type)
     }
 }

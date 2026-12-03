@@ -23,7 +23,7 @@ public struct ExternalDbSyncFormResultDto: Sendable, Codable, Hashable {
     public var title: String?
     /** Whether the data of this form reached the external database. One rejected form does not stop the others, so a  finished job can hold both successful and failed entries. */
     public var success: Bool?
-    /** Why this form was not exported. It is empty for a successful entry, and for a failed one it carries either the  message of the underlying failure or the generic export error of the portal. */
+    /** Why this form was not exported. It is empty for a successful entry. For a failed one it is the text of a  refusal, such as a missing form or a lack of rights, a note that the form is not indexed yet, or a generic text  for any other failure. */
     public var error: String?
 
     public init(id: Int? = nil, title: String? = nil, success: Bool? = nil, error: String? = nil) {

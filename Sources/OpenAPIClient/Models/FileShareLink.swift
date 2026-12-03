@@ -29,6 +29,14 @@ public struct FileShareLink: Sendable, Codable, Hashable {
     public var linkType: LinkType?
     /** The password a visitor has to send before the link resolves, readable only by those who may manage the link.  Empty when the link asks for none. */
     public var password: String?
+    /** For an external link of an item in a private room, whether its visitor has to type a password. Such a link  never has `password`: the password stays in the browser of whoever set it. Null on every other link. */
+    public var passwordRequired: Bool?
+    /** For an external link of an item in a private room, the public X25519 key of the link as base64 of 32 bytes: the  key that file keys are wrapped for when they are issued to the link. Null on every other link. */
+    public var linkPublicKey: String?
+    /** For an external link of an item in a private room: the link's secret wrapped for the caller, who manages the  room's links. Null when no manager has wrapped it for the caller yet, and on every other link. */
+    public var linkSecretWrap: LinkSecretWrapDto?
+    /** For an external link of an item in a private room: the room owner and room managers the link's secret is not  wrapped for, ordered by id; a manager who has the address can wrap it for them. Empty when every one has a wrap,  null on every other link. */
+    public var managersWithoutLinkSecretWrap: [UUID]?
     /** Whether visitors coming through this link may only read the entry in the editor and not download or print it. */
     public var denyDownload: Bool?
     /** Whether the moment in `expirationDate` has already passed, which leaves the link in place but refuses  everybody who opens it. */
@@ -44,13 +52,17 @@ public struct FileShareLink: Sendable, Codable, Hashable {
     /** How many accounts have already joined through this invitation link. Once it reaches `maxUseCount` the link  stops letting anybody else in. Null on a link that hands out the entry. */
     public var currentUseCount: Int?
 
-    public init(id: UUID? = nil, title: String? = nil, shareLink: String? = nil, expirationDate: ApiDateTime? = nil, linkType: LinkType? = nil, password: String? = nil, denyDownload: Bool? = nil, isExpired: Bool? = nil, primary: Bool? = nil, _internal: Bool? = nil, requestToken: String? = nil, maxUseCount: Int? = nil, currentUseCount: Int? = nil) {
+    public init(id: UUID? = nil, title: String? = nil, shareLink: String? = nil, expirationDate: ApiDateTime? = nil, linkType: LinkType? = nil, password: String? = nil, passwordRequired: Bool? = nil, linkPublicKey: String? = nil, linkSecretWrap: LinkSecretWrapDto? = nil, managersWithoutLinkSecretWrap: [UUID]? = nil, denyDownload: Bool? = nil, isExpired: Bool? = nil, primary: Bool? = nil, _internal: Bool? = nil, requestToken: String? = nil, maxUseCount: Int? = nil, currentUseCount: Int? = nil) {
         self.id = id
         self.title = title
         self.shareLink = shareLink
         self.expirationDate = expirationDate
         self.linkType = linkType
         self.password = password
+        self.passwordRequired = passwordRequired
+        self.linkPublicKey = linkPublicKey
+        self.linkSecretWrap = linkSecretWrap
+        self.managersWithoutLinkSecretWrap = managersWithoutLinkSecretWrap
         self.denyDownload = denyDownload
         self.isExpired = isExpired
         self.primary = primary
@@ -67,6 +79,10 @@ public struct FileShareLink: Sendable, Codable, Hashable {
         case expirationDate
         case linkType
         case password
+        case passwordRequired
+        case linkPublicKey
+        case linkSecretWrap
+        case managersWithoutLinkSecretWrap
         case denyDownload
         case isExpired
         case primary
@@ -86,6 +102,10 @@ public struct FileShareLink: Sendable, Codable, Hashable {
         try container.encodeIfPresent(expirationDate, forKey: .expirationDate)
         try container.encodeIfPresent(linkType, forKey: .linkType)
         try container.encodeIfPresent(password, forKey: .password)
+        try container.encodeIfPresent(passwordRequired, forKey: .passwordRequired)
+        try container.encodeIfPresent(linkPublicKey, forKey: .linkPublicKey)
+        try container.encodeIfPresent(linkSecretWrap, forKey: .linkSecretWrap)
+        try container.encodeIfPresent(managersWithoutLinkSecretWrap, forKey: .managersWithoutLinkSecretWrap)
         try container.encodeIfPresent(denyDownload, forKey: .denyDownload)
         try container.encodeIfPresent(isExpired, forKey: .isExpired)
         try container.encodeIfPresent(primary, forKey: .primary)

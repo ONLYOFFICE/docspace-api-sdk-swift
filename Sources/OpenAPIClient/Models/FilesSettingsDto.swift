@@ -41,6 +41,8 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
     public var extsWebEdited: [String]?
     /** Documents that can be edited inside a private room, where the content is encrypted on the client. */
     public var extsWebEncrypt: [String]?
+    /** Whether the connected document server can edit end-to-end encrypted files. When false, an encrypted file cannot be  opened in the editors, whatever `extsWebEncrypt` lists. */
+    public var docServiceEncryptionSupported: Bool?
     /** Documents that support the reviewing mode, so that granting review access to them is meaningful. */
     public var extsWebReviewed: [String]?
     /** Spreadsheets that support the custom filter mode, where a filter applied by one editor does not disturb the  others. */
@@ -100,6 +102,8 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
     public var enableThirdParty: Bool?
     /** Whether links that open an entry without a portal account may be created in this portal. Set portal-wide by an  administrator. */
     public var externalShare: Bool?
+    /** Whether external links of items in private rooms may be created and opened in this portal. Set portal-wide by a  DocSpace admin, separately from `externalShare`; while it is false, the links stored before stay and open nothing. */
+    public var privateRoomLinks: Bool?
     /** Whether the share-to-network buttons are offered next to an external link. It is reported as false whenever  external sharing itself is off. */
     public var externalShareSocialMedia: Bool?
     /** Whether the caller's uploads keep the original file when the portal converts them. With false the conversion  replaces the uploaded file with a new version of it. */
@@ -110,6 +114,8 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
     public var displayFileExtension: Bool?
     /** Specifies whether to display the quick action buttons. */
     public var showQuickActions: Bool?
+    /** How the caller chose to open documents in a mobile browser: ask each time, stay in the browser, or open the  mobile app. `ProvideChoice` for an account that never chose and for an external-link visitor without a session.  The value is the caller's own, whatever the portal mode of `GET api/2.0/settings/deeplink`; the app applies it  only while that mode is `ProvideChoice`. */
+    public var deepLinkHandlingMode: DeepLinkHandlingMode?
     /** Whether the caller is told about the result of a conversion. There is no operation in this document that  writes it. */
     public var convertNotify: Bool?
     /** Whether the prompt shown before a running operation is abandoned is hidden for the caller. */
@@ -161,12 +167,13 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
     /** The largest file size in bytes that is indexed for the AI features. A larger file is skipped even when its  format is listed above. */
     public var maxVectorizationFileSize: Int64?
 
-    public init(extsImagePreviewed: [String]? = nil, extsMediaPreviewed: [String]? = nil, extsWebPreviewed: [String]? = nil, extsWebEdited: [String]? = nil, extsWebEncrypt: [String]? = nil, extsWebReviewed: [String]? = nil, extsWebCustomFilterEditing: [String]? = nil, extsWebRestrictedEditing: [String]? = nil, extsWebCommented: [String]? = nil, extsWebTemplate: [String]? = nil, extsMustConvert: [String]? = nil, extsConvertible: [String: [String]?]? = nil, extsUploadable: [String]? = nil, extsArchive: [String]? = nil, extsVideo: [String]? = nil, extsAudio: [String]? = nil, extsImage: [String]? = nil, extsSpreadsheet: [String]? = nil, extsPresentation: [String]? = nil, extsDocument: [String]? = nil, extsDiagram: [String]? = nil, internalFormats: FilesSettingsDtoInternalFormats? = nil, masterFormExtension: String? = nil, paramVersion: String? = nil, paramOutType: String? = nil, fileDownloadUrlString: String? = nil, fileWebViewerUrlString: String? = nil, fileWebViewerExternalUrlString: String? = nil, fileWebEditorUrlString: String? = nil, fileWebEditorExternalUrlString: String? = nil, fileRedirectPreviewUrlString: String? = nil, fileThumbnailUrlString: String? = nil, confirmDelete: Bool? = nil, enableThirdParty: Bool? = nil, externalShare: Bool? = nil, externalShareSocialMedia: Bool? = nil, storeOriginalFiles: Bool? = nil, keepNewFileName: Bool? = nil, displayFileExtension: Bool? = nil, showQuickActions: Bool? = nil, convertNotify: Bool? = nil, hideConfirmCancelOperation: Bool? = nil, hideConfirmConvertSave: Bool? = nil, hideConfirmConvertOpen: Bool? = nil, hideConfirmRoomLifetime: Bool? = nil, defaultOrder: OrderByDto? = nil, forcesave: Bool? = nil, storeForcesave: Bool? = nil, recentSection: Bool? = nil, favoritesSection: Bool? = nil, templatesSection: Bool? = nil, downloadTarGz: Bool? = nil, automaticallyCleanUp: AutoCleanUpDataDto? = nil, canSearchByContent: Bool? = nil, defaultSharingAccessRights: [DefaultSharingAccessRights]? = nil, maxUploadThreadCount: Int? = nil, chunkUploadSize: Int64? = nil, openEditorInSameTab: Bool? = nil, organizeRoomsGrouping: Bool? = nil, defaultShareLinkInternal: Bool? = nil, externalShareApplyToDocuments: Bool? = nil, externalShareApplyToRooms: Bool? = nil, blockExistingLinksOnRestrict: Bool? = nil, extsFilesVectorized: [String]? = nil, maxVectorizationFileSize: Int64? = nil) {
+    public init(extsImagePreviewed: [String]? = nil, extsMediaPreviewed: [String]? = nil, extsWebPreviewed: [String]? = nil, extsWebEdited: [String]? = nil, extsWebEncrypt: [String]? = nil, docServiceEncryptionSupported: Bool? = nil, extsWebReviewed: [String]? = nil, extsWebCustomFilterEditing: [String]? = nil, extsWebRestrictedEditing: [String]? = nil, extsWebCommented: [String]? = nil, extsWebTemplate: [String]? = nil, extsMustConvert: [String]? = nil, extsConvertible: [String: [String]?]? = nil, extsUploadable: [String]? = nil, extsArchive: [String]? = nil, extsVideo: [String]? = nil, extsAudio: [String]? = nil, extsImage: [String]? = nil, extsSpreadsheet: [String]? = nil, extsPresentation: [String]? = nil, extsDocument: [String]? = nil, extsDiagram: [String]? = nil, internalFormats: FilesSettingsDtoInternalFormats? = nil, masterFormExtension: String? = nil, paramVersion: String? = nil, paramOutType: String? = nil, fileDownloadUrlString: String? = nil, fileWebViewerUrlString: String? = nil, fileWebViewerExternalUrlString: String? = nil, fileWebEditorUrlString: String? = nil, fileWebEditorExternalUrlString: String? = nil, fileRedirectPreviewUrlString: String? = nil, fileThumbnailUrlString: String? = nil, confirmDelete: Bool? = nil, enableThirdParty: Bool? = nil, externalShare: Bool? = nil, privateRoomLinks: Bool? = nil, externalShareSocialMedia: Bool? = nil, storeOriginalFiles: Bool? = nil, keepNewFileName: Bool? = nil, displayFileExtension: Bool? = nil, showQuickActions: Bool? = nil, deepLinkHandlingMode: DeepLinkHandlingMode? = nil, convertNotify: Bool? = nil, hideConfirmCancelOperation: Bool? = nil, hideConfirmConvertSave: Bool? = nil, hideConfirmConvertOpen: Bool? = nil, hideConfirmRoomLifetime: Bool? = nil, defaultOrder: OrderByDto? = nil, forcesave: Bool? = nil, storeForcesave: Bool? = nil, recentSection: Bool? = nil, favoritesSection: Bool? = nil, templatesSection: Bool? = nil, downloadTarGz: Bool? = nil, automaticallyCleanUp: AutoCleanUpDataDto? = nil, canSearchByContent: Bool? = nil, defaultSharingAccessRights: [DefaultSharingAccessRights]? = nil, maxUploadThreadCount: Int? = nil, chunkUploadSize: Int64? = nil, openEditorInSameTab: Bool? = nil, organizeRoomsGrouping: Bool? = nil, defaultShareLinkInternal: Bool? = nil, externalShareApplyToDocuments: Bool? = nil, externalShareApplyToRooms: Bool? = nil, blockExistingLinksOnRestrict: Bool? = nil, extsFilesVectorized: [String]? = nil, maxVectorizationFileSize: Int64? = nil) {
         self.extsImagePreviewed = extsImagePreviewed
         self.extsMediaPreviewed = extsMediaPreviewed
         self.extsWebPreviewed = extsWebPreviewed
         self.extsWebEdited = extsWebEdited
         self.extsWebEncrypt = extsWebEncrypt
+        self.docServiceEncryptionSupported = docServiceEncryptionSupported
         self.extsWebReviewed = extsWebReviewed
         self.extsWebCustomFilterEditing = extsWebCustomFilterEditing
         self.extsWebRestrictedEditing = extsWebRestrictedEditing
@@ -197,11 +204,13 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
         self.confirmDelete = confirmDelete
         self.enableThirdParty = enableThirdParty
         self.externalShare = externalShare
+        self.privateRoomLinks = privateRoomLinks
         self.externalShareSocialMedia = externalShareSocialMedia
         self.storeOriginalFiles = storeOriginalFiles
         self.keepNewFileName = keepNewFileName
         self.displayFileExtension = displayFileExtension
         self.showQuickActions = showQuickActions
+        self.deepLinkHandlingMode = deepLinkHandlingMode
         self.convertNotify = convertNotify
         self.hideConfirmCancelOperation = hideConfirmCancelOperation
         self.hideConfirmConvertSave = hideConfirmConvertSave
@@ -235,6 +244,7 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
         case extsWebPreviewed
         case extsWebEdited
         case extsWebEncrypt
+        case docServiceEncryptionSupported
         case extsWebReviewed
         case extsWebCustomFilterEditing
         case extsWebRestrictedEditing
@@ -265,11 +275,13 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
         case confirmDelete
         case enableThirdParty
         case externalShare
+        case privateRoomLinks
         case externalShareSocialMedia
         case storeOriginalFiles
         case keepNewFileName
         case displayFileExtension
         case showQuickActions
+        case deepLinkHandlingMode
         case convertNotify
         case hideConfirmCancelOperation
         case hideConfirmConvertSave
@@ -306,6 +318,7 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(extsWebPreviewed, forKey: .extsWebPreviewed)
         try container.encodeIfPresent(extsWebEdited, forKey: .extsWebEdited)
         try container.encodeIfPresent(extsWebEncrypt, forKey: .extsWebEncrypt)
+        try container.encodeIfPresent(docServiceEncryptionSupported, forKey: .docServiceEncryptionSupported)
         try container.encodeIfPresent(extsWebReviewed, forKey: .extsWebReviewed)
         try container.encodeIfPresent(extsWebCustomFilterEditing, forKey: .extsWebCustomFilterEditing)
         try container.encodeIfPresent(extsWebRestrictedEditing, forKey: .extsWebRestrictedEditing)
@@ -336,11 +349,13 @@ public struct FilesSettingsDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(confirmDelete, forKey: .confirmDelete)
         try container.encodeIfPresent(enableThirdParty, forKey: .enableThirdParty)
         try container.encodeIfPresent(externalShare, forKey: .externalShare)
+        try container.encodeIfPresent(privateRoomLinks, forKey: .privateRoomLinks)
         try container.encodeIfPresent(externalShareSocialMedia, forKey: .externalShareSocialMedia)
         try container.encodeIfPresent(storeOriginalFiles, forKey: .storeOriginalFiles)
         try container.encodeIfPresent(keepNewFileName, forKey: .keepNewFileName)
         try container.encodeIfPresent(displayFileExtension, forKey: .displayFileExtension)
         try container.encodeIfPresent(showQuickActions, forKey: .showQuickActions)
+        try container.encodeIfPresent(deepLinkHandlingMode, forKey: .deepLinkHandlingMode)
         try container.encodeIfPresent(convertNotify, forKey: .convertNotify)
         try container.encodeIfPresent(hideConfirmCancelOperation, forKey: .hideConfirmCancelOperation)
         try container.encodeIfPresent(hideConfirmConvertSave, forKey: .hideConfirmConvertSave)

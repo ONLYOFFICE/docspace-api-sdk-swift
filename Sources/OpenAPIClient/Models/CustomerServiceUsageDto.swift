@@ -35,8 +35,12 @@ public struct CustomerServiceUsageDto: Sendable, Codable, Hashable {
     public var price: Double?
     /** Whether the service is billed as a standing subscription rather than per unit consumed. It is derived  from today's price list, so it describes the service as it is sold now. */
     public var subscription: Bool?
+    /** Whether the total is AI consumption paid with the portal's own provider keys rather than from the wallet. It  is `false` on a total into which that consumption was merged, which mixes the two. */
+    public var byok: Bool?
+    /** Which sub-accounts of the portal `totalAmount` was taken from, and how much fell on each - the consumption may  be paid partly from the bonuses and partly from the money paid into the wallet. It is `null` on a total the  accounting service reported without the split, or on a total merged from several when one of them had none. */
+    public var sources: [OperationSourceDto]?
 
-    public init(service: String? = nil, title: String? = nil, serviceUnit: String? = nil, currency: String? = nil, totalQuantity: Int? = nil, totalAmount: Double? = nil, operationCount: Int? = nil, price: Double? = nil, subscription: Bool? = nil) {
+    public init(service: String? = nil, title: String? = nil, serviceUnit: String? = nil, currency: String? = nil, totalQuantity: Int? = nil, totalAmount: Double? = nil, operationCount: Int? = nil, price: Double? = nil, subscription: Bool? = nil, byok: Bool? = nil, sources: [OperationSourceDto]? = nil) {
         self.service = service
         self.title = title
         self.serviceUnit = serviceUnit
@@ -46,6 +50,8 @@ public struct CustomerServiceUsageDto: Sendable, Codable, Hashable {
         self.operationCount = operationCount
         self.price = price
         self.subscription = subscription
+        self.byok = byok
+        self.sources = sources
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -58,6 +64,8 @@ public struct CustomerServiceUsageDto: Sendable, Codable, Hashable {
         case operationCount
         case price
         case subscription
+        case byok
+        case sources
     }
 
     // Encodable protocol methods
@@ -73,6 +81,8 @@ public struct CustomerServiceUsageDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(operationCount, forKey: .operationCount)
         try container.encodeIfPresent(price, forKey: .price)
         try container.encodeIfPresent(subscription, forKey: .subscription)
+        try container.encodeIfPresent(byok, forKey: .byok)
+        try container.encodeIfPresent(sources, forKey: .sources)
     }
 }
 

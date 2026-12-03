@@ -28,17 +28,20 @@ public struct AiActionArgs: Sendable, Codable, Hashable {
     public var toolInstructions: [String: String]?
     /** Instructions rooms connected to the chat as context, each with the skills the round may use. */
     public var contextRooms: [AiContextRoomRef]?
-    /** Knowledge rooms connected to the chat; the knowledge search tool of the round is limited to them. Each `id` has to be a DocSpace room id. */
+    /** Knowledge rooms connected to the chat; the knowledge search tool of the round is limited to them. Each `id` has to be a DocSpace room id. The first 20 distinct ids are used and any further entry is ignored. */
     public var knowledgeRooms: [AiKnowledgeRoomRef]?
     /** A single knowledge room, as an older client sends it. Read only when `knowledgeRooms` is absent; send `knowledgeRooms` instead. */
     @available(*, deprecated, message: "This property is deprecated.")
     public var knowledgeRoom: AiKnowledgeRoomRef?
-    /** The folder connected to the chat as the round's context. It becomes the location the model is told the user works in, and the entry the round is attributed to. */
+    /** The folders and rooms connected to the chat as the round's data sources. Each is read again under the caller's credentials, so only its `id` is trusted; one that is gone or that the caller cannot read is left out. The first 20 distinct ids are used and any further entry is ignored. */
+    public var folderContexts: [AiFolderContextRef]?
+    /** A single data source, as an older client sends it. Read as a list of one when `folderContexts` is absent; send `folderContexts` instead. */
+    @available(*, deprecated, message: "This property is deprecated.")
     public var folderContext: AiFolderContextRef?
     /** The entry the round is attributed to. A hint, resolved against the caller's own access. */
     public var entityId: String?
 
-    public init(tools: [AiMCPItem]? = nil, isReasoning: Bool? = nil, reasoningLevel: AiReasoningLevel? = nil, prompt: AiActionArgsPrompt? = nil, toolInstructions: [String: String]? = nil, contextRooms: [AiContextRoomRef]? = nil, knowledgeRooms: [AiKnowledgeRoomRef]? = nil, knowledgeRoom: AiKnowledgeRoomRef? = nil, folderContext: AiFolderContextRef? = nil, entityId: String? = nil) {
+    public init(tools: [AiMCPItem]? = nil, isReasoning: Bool? = nil, reasoningLevel: AiReasoningLevel? = nil, prompt: AiActionArgsPrompt? = nil, toolInstructions: [String: String]? = nil, contextRooms: [AiContextRoomRef]? = nil, knowledgeRooms: [AiKnowledgeRoomRef]? = nil, knowledgeRoom: AiKnowledgeRoomRef? = nil, folderContexts: [AiFolderContextRef]? = nil, folderContext: AiFolderContextRef? = nil, entityId: String? = nil) {
         self.tools = tools
         self.isReasoning = isReasoning
         self.reasoningLevel = reasoningLevel
@@ -47,6 +50,7 @@ public struct AiActionArgs: Sendable, Codable, Hashable {
         self.contextRooms = contextRooms
         self.knowledgeRooms = knowledgeRooms
         self.knowledgeRoom = knowledgeRoom
+        self.folderContexts = folderContexts
         self.folderContext = folderContext
         self.entityId = entityId
     }
@@ -60,6 +64,7 @@ public struct AiActionArgs: Sendable, Codable, Hashable {
         case contextRooms
         case knowledgeRooms
         case knowledgeRoom
+        case folderContexts
         case folderContext
         case entityId
     }
@@ -76,6 +81,7 @@ public struct AiActionArgs: Sendable, Codable, Hashable {
         try container.encodeIfPresent(contextRooms, forKey: .contextRooms)
         try container.encodeIfPresent(knowledgeRooms, forKey: .knowledgeRooms)
         try container.encodeIfPresent(knowledgeRoom, forKey: .knowledgeRoom)
+        try container.encodeIfPresent(folderContexts, forKey: .folderContexts)
         try container.encodeIfPresent(folderContext, forKey: .folderContext)
         try container.encodeIfPresent(entityId, forKey: .entityId)
     }

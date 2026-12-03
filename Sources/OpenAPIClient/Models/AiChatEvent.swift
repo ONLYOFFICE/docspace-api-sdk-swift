@@ -25,6 +25,7 @@ public struct AiChatEvent: Sendable, Codable, Hashable {
         case messageIncomplete = "message-incomplete"
         case toolCallPending = "tool-call-pending"
         case threadTitle = "thread-title"
+        case contextCompacted = "context-compacted"
     }
     /** Emitted once per `sendWithStream` call, immediately after the user message has been persisted by storage and before the assistant stream starts. Carries the storage-assigned `id` and `createdAt`. The UI uses it to render the user bubble — no client-side optimistic placeholder is needed, which keeps the runtime tree free of phantom nodes from index-fallback ids. */
     public var type: ModelType

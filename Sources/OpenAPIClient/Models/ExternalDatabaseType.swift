@@ -18,4 +18,5 @@ import Foundation
 public enum ExternalDatabaseType: Int, Sendable, Codable, CaseIterable {
     case MySql = 0
     case Sqlite = 1
+    case PostgreSql = 2
 }

@@ -23,7 +23,7 @@ public struct CreateFileRequest: Sendable, Codable, Hashable {
     public var templateId: CreateFileRequestTemplateId?
     /** Whether the extension of the title is kept as it is: `true` stores the title verbatim, `false` rewrites a  known foreign format to the format the portal edits itself. */
     public var enableExternalExt: Bool?
-    /** A ready form from the form gallery of the portal to copy instead of a template, named by the identifier the  gallery reports for it. It takes precedence over `templateId`; 0 means no form. */
+    /** A template of the template gallery of the installation to copy, named by the identifier the gallery reports for  it; 0 means none. */
     public var formId: Int?
 
     public init(title: String?, templateId: CreateFileRequestTemplateId? = nil, enableExternalExt: Bool? = nil, formId: Int? = nil) {

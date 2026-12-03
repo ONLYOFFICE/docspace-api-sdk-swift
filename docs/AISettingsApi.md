@@ -5,9 +5,12 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**aiSettingsGet**](AISettingsApi.md#aisettingsget) | **GET** /api/2.0/ai/config | Get AI settings
+[**aiSettingsGetDocumentAgent**](AISettingsApi.md#aisettingsgetdocumentagent) | **GET** /api/2.0/ai/document-agent/settings | Get the document agent settings
+[**aiSettingsGetPluginAgent**](AISettingsApi.md#aisettingsgetpluginagent) | **GET** /api/2.0/ai/plugin-agent | Get the availability of the plugin agent
 [**aiSettingsGetToolMode**](AISettingsApi.md#aisettingsgettoolmode) | **GET** /api/2.0/ai/config/tool-mode | Get the tool permission mode
 [**aiSettingsGetUser**](AISettingsApi.md#aisettingsgetuser) | **GET** /api/2.0/ai/config/user | Get user AI settings
 [**aiSettingsGetVectorization**](AISettingsApi.md#aisettingsgetvectorization) | **GET** /api/2.0/ai/config/vectorization | Get vectorization settings
+[**aiSettingsSetDocumentAgent**](AISettingsApi.md#aisettingssetdocumentagent) | **PUT** /api/2.0/ai/document-agent/settings | Set the document agent settings
 [**aiSettingsSetToolMode**](AISettingsApi.md#aisettingssettoolmode) | **PUT** /api/2.0/ai/config/tool-mode | Set the tool permission mode
 [**aiSettingsSetUser**](AISettingsApi.md#aisettingssetuser) | **PUT** /api/2.0/ai/config/user | Update user AI settings
 [**aiSettingsSetVectorization**](AISettingsApi.md#aisettingssetvectorization) | **PUT** /api/2.0/ai/config/vectorization | Update vectorization settings
@@ -42,6 +45,90 @@ import OpenAPIClient
 // Get AI settings
 do {
     let response = try await AISettingsApi.aiSettingsGet()
+    dump(response)
+} catch {
+    print(error)
+}
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **aiSettingsGetDocumentAgent**
+```swift
+    open class func aiSettingsGetDocumentAgent(apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSettingsGetDocumentAgent200Response
+```
+
+Returns the portal's document agent settings, as the Document Agent tab of the portal settings shows them: `enabled` (whether the `document_agent` tool is offered to the chat), `profileId` (the model profile its tasks run on, null for the chat's own model), `reasoning` (`default` for the model's own default, else `off`, `low`, `medium`, `high`, `max`), `maxToolCalls` and `maxFileBytes` (the limits of one task, at most the agent's own ceilings of 150 and 32 MiB), `taskLog` (whether every task leaves its full log as a file) and `taskLogFolderId` (where the logs go, null for next to the task's results). The settings are kept by the DocSpace AI service and proxied from it; a portal that never saved any gets the defaults, and a profile or a log folder that no longer exists comes back as null. Any member of the portal may read them, a guest may not.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-document-agent/).
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AiSettingsGetDocumentAgent200Response**](AiSettingsGetDocumentAgent200Response.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import OpenAPIClient
+
+
+// Get the document agent settings
+do {
+    let response = try await AISettingsApi.aiSettingsGetDocumentAgent()
+    dump(response)
+} catch {
+    print(error)
+}
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **aiSettingsGetPluginAgent**
+```swift
+    open class func aiSettingsGetPluginAgent(apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSettingsGetPluginAgent200Response
+```
+
+Reports whether the calling user can have a plugin of the portal built in the chat: `available` is true when the installation configures a plugin agent with its plugin skill and the caller is the portal owner or a DocSpace admin, the same condition under which the chat offers the model its `plugin_agent` and `install_plugin` tools. No reason is given for a false: an installation without a plugin agent and a caller who may not use one answer alike. A client reads it before it offers to build a plugin.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-plugin-agent/).
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AiSettingsGetPluginAgent200Response**](AiSettingsGetPluginAgent200Response.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import OpenAPIClient
+
+
+// Get the availability of the plugin agent
+do {
+    let response = try await AISettingsApi.aiSettingsGetPluginAgent()
     dump(response)
 } catch {
     print(error)
@@ -181,6 +268,52 @@ do {
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **aiSettingsSetDocumentAgent**
+```swift
+    open class func aiSettingsSetDocumentAgent(aiSettingsSetDocumentAgentRequest: [String: JSONValue?], apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSettingsSetDocumentAgent200Response
+```
+
+Replaces the portal's document agent settings and returns the stored result. The whole object is required, every field as `GET api/2.0/ai/document-agent/settings` returns it; a limit above the agent's ceiling, an unknown reasoning level or a missing field is rejected rather than coerced. The DocSpace AI service stores them and checks the rest: the profile has to exist, and the log folder has to be a portal folder (not a third-party one, not in the trash) the caller may create files in. Only a portal administrator may write.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-document-agent/).
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **aiSettingsSetDocumentAgentRequest** | [**[String: JSONValue?]**](JSONValue.md) | The portal's document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed. | 
+
+### Return type
+
+[**AiSettingsSetDocumentAgent200Response**](AiSettingsSetDocumentAgent200Response.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import OpenAPIClient
+
+let aiSettingsSetDocumentAgentRequest = "TODO" // [String: JSONValue?] | The portal's document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed.
+
+// Set the document agent settings
+do {
+    let response = try await AISettingsApi.aiSettingsSetDocumentAgent(aiSettingsSetDocumentAgentRequest: aiSettingsSetDocumentAgentRequest)
+    dump(response)
+} catch {
+    print(error)
+}
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, text/plain
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **aiSettingsSetToolMode**
 ```swift
     open class func aiSettingsSetToolMode(aiSettingsSetToolModeRequest: [String: JSONValue?], apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiToolPermissionModeWrapper
@@ -223,7 +356,7 @@ do {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -269,7 +402,7 @@ do {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -315,7 +448,7 @@ do {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

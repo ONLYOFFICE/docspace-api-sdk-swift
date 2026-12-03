@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **costPrice** | **Double** | The cost price. | [optional] 
 **extraCharge** | **Double** | The extra charge added to the cost price. | [optional] 
 **servicePrice** | **Double** | The resulting service price. | [optional] 
-**quota** | **Double** | The quota the price is set for. | [optional] 
 **timeBound** | [**TimeBoundDto**](TimeBoundDto.md) | The period the price is effective in. | [optional] 
 **status** | [**PriceStatus**](PriceStatus.md) | The price status. | [optional] 
 **created** | **Date** | The date and time when the price was created. | [optional] 

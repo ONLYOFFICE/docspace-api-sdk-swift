@@ -21,15 +21,23 @@ public struct AiContextRoom: Sendable, Codable, Hashable {
     public var id: String
     /** The room title. */
     public var name: String
+    /** Where the folder sits, as the host shows it (My documents / Reports): a folder's pill names it in full. */
+    public var path: String?
+    /** Whether a connected data source is a room or a folder, for a host that tells them apart: the composer draws its icon and words its remove control by it. Optional - an entry without one (saved before the field existed, or from a host that does not say) is drawn as a folder. */
+    public var kind: AiContextRoomKind?
 
-    public init(id: String, name: String) {
+    public init(id: String, name: String, path: String? = nil, kind: AiContextRoomKind? = nil) {
         self.id = id
         self.name = name
+        self.path = path
+        self.kind = kind
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case name
+        case path
+        case kind
     }
 
     // Encodable protocol methods
@@ -38,6 +46,8 @@ public struct AiContextRoom: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(path, forKey: .path)
+        try container.encodeIfPresent(kind, forKey: .kind)
     }
 }
 

@@ -18,6 +18,7 @@ import Foundation
 public struct TenantWalletServiceSettingsDto: Sendable, Codable, Hashable {
 
     public enum EnabledServices: Int, Sendable, Codable, CaseIterable {
+        case AdminYear = -19
         case AISearch = -18
         case DocsCloudDevPack = -16
         case DocsCloud = -15

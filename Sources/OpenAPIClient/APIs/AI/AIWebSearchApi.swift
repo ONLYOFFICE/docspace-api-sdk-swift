@@ -144,7 +144,7 @@ open class AIWebSearchApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-get-active-config/
      
      - GET /api/2.0/ai/web-search/get-active-config
-     - Returns the web-search configuration in force for a scope - the provider, its endpoint and its settings. `entityId` picks a room and has to name one the caller can open; omitting it reads the portal-wide configuration, and a room with none of its own falls back to that. An unconfigured scope answers an empty result rather than 404. The provider key is not part of the answer, so a client cannot read it back after storing it.
+     - Returns the web-search configuration in force for a scope - the provider, its endpoint and its settings. `entityId` picks a room and has to name one the caller can open; omitting it reads the portal-wide configuration, and a room with none of its own falls back to that. An unconfigured scope answers an empty result rather than 404. Only a DocSpace admin, whose settings edit it, gets the provider key in the answer; every other caller gets the configuration without it.
      - API Key:
        - type: apiKey asc_auth_key 
        - name: cookieAuth
@@ -256,7 +256,7 @@ open class AIWebSearchApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-passthrough-contents/
      
      - POST /api/2.0/ai/websearch/v1/contents
-     - Fetches the contents of web pages on behalf of the document editor's AI plugin, against the portal's active web-search provider, exactly as the search passthrough does — including the `entityId` / `entityKind` billing attribution. The portal-wide configuration is used and a portal without one answers 404. `urls` has to be a non-empty array of strings, or the call answers 400 naming the field. The provider's 4xx status, body and content type are relayed, so its 429 surfaces unchanged, while a 5xx is replaced by a fixed 502 with the detail kept in the server log. This is the follow-up to `POST api/2.0/ai/websearch/v1/search`, which returns the results whose contents this operation retrieves.
+     - Fetches the contents of web pages on behalf of the document editor's AI plugin, against the portal's active web-search provider, exactly as the search passthrough does — including the `entityId` / `entityKind` billing attribution. The portal-wide configuration is used and a portal without one answers 404. `urls` has to be a non-empty array of strings, or the call answers 400 naming the field. The provider's 4xx status, body and content type are relayed, so its 429 surfaces unchanged, while a 5xx is replaced by a fixed 502 with only its status named in the server log. This is the follow-up to `POST api/2.0/ai/websearch/v1/search`, which returns the results whose contents this operation retrieves.
      - API Key:
        - type: apiKey asc_auth_key 
        - name: cookieAuth
@@ -308,7 +308,7 @@ open class AIWebSearchApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-passthrough-search/
      
      - POST /api/2.0/ai/websearch/v1/search
-     - Runs a web search on behalf of the document editor's AI plugin, which holds only a placeholder configuration - the portal's active provider and its key are resolved here, so neither ever reaches the browser. The portal-wide configuration is used, and a portal without one answers 404. The `entityId` and `entityKind` query parameters name the document the search is billed to; with the ONLYOFFICE provider the entry is resolved under the caller's credentials and sent to the gateway as the request `metadata` (`source_id` / `source_type` / `source_title`), and an entry the caller cannot open sends none. `query` has to be a non-empty string and `numResults`, when sent, a positive integer; a body failing that answers 400 naming the field, before anything is sent on. The provider's own 4xx status, body and content type are relayed as they stand, so a provider that rate-limits answers 429; a 5xx from the provider or from the hop in front of it is not relayed, its detail stays in the server log and the call answers a fixed 502, which is also what an unreachable provider answers. Closing the connection aborts the upstream request.
+     - Runs a web search on behalf of the document editor's AI plugin, which holds only a placeholder configuration - the portal's active provider and its key are resolved here, so neither ever reaches the browser. The portal-wide configuration is used, and a portal without one answers 404. The `entityId` and `entityKind` query parameters name the document the search is billed to; with the ONLYOFFICE provider the entry is resolved under the caller's credentials and sent to the gateway as the request `metadata` (`source_id` / `source_type` / `source_title`), and an entry the caller cannot open sends none. `query` has to be a non-empty string and `numResults`, when sent, a positive integer; a body failing that answers 400 naming the field, before anything is sent on. The provider's own 4xx status, body and content type are relayed as they stand, so a provider that rate-limits answers 429; a 5xx from the provider or from the hop in front of it is not relayed, the server log names its status, not its body, and the call answers a fixed 502, which is also what an unreachable provider answers. Closing the connection aborts the upstream request.
      - API Key:
        - type: apiKey asc_auth_key 
        - name: cookieAuth
@@ -397,10 +397,10 @@ open class AIWebSearchApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-web-search-test-connection/
      - parameter aiWebSearchConfig: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: AiProfilesTestConnection200Response
+     - returns: AiWebSearchTestConnection200Response
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func aiWebSearchTestConnection(aiWebSearchConfig: AiWebSearchConfig, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiProfilesTestConnection200Response {
+    open class func aiWebSearchTestConnection(aiWebSearchConfig: AiWebSearchConfig, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiWebSearchTestConnection200Response {
         return try await aiWebSearchTestConnectionWithRequestBuilder(aiWebSearchConfig: aiWebSearchConfig, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -421,9 +421,9 @@ open class AIWebSearchApi {
        - name: bearerAuth
      - parameter aiWebSearchConfig: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<AiProfilesTestConnection200Response> 
+     - returns: RequestBuilder<AiWebSearchTestConnection200Response> 
      */
-    open class func aiWebSearchTestConnectionWithRequestBuilder(aiWebSearchConfig: AiWebSearchConfig, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiProfilesTestConnection200Response> {
+    open class func aiWebSearchTestConnectionWithRequestBuilder(aiWebSearchConfig: AiWebSearchConfig, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiWebSearchTestConnection200Response> {
         let localVariablePath = "/api/2.0/ai/web-search/test-connection"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: aiWebSearchConfig, codableHelper: apiConfiguration.codableHelper)
@@ -436,7 +436,7 @@ open class AIWebSearchApi {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AiProfilesTestConnection200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AiWebSearchTestConnection200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

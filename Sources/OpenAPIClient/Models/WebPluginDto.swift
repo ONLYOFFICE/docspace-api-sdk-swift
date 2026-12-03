@@ -14,51 +14,55 @@
 //  limitations under the License.
 import Foundation
 
-/** One web plugin available to the portal: its manifest, where to load it from, and the state the portal keeps. */
+/** One web plugin available to the caller: its manifest, where to load it from, and the state kept for it. */
 public struct WebPluginDto: Sendable, Codable, Hashable {
 
-    /** The plugin's manifest name, which is what every other operation of this group addresses it by and what  makes it unique within the portal - an installation-wide plugin wins the name over a portal one. */
-    public var name: String?
-    /** The plugin's own version from its manifest. The portal does not compare it against anything; it is there  for a person to read. */
-    public var version: String?
+    /** The plugin's manifest name, which is what the other operations of this group address it by; the operations  on a member's plugin take the member's `createBy.id` with it. A name is unique among the installation-wide  and portal plugins and among the personal plugins of one member: an installation-wide plugin wins the name  over a portal one, and a portal plugin over a member's personal one. */
+    public var name: String
+    /** The plugin's own version from its manifest. It is part of the `hash` of `url`, and  `PUT api/2.0/settings/webplugins/{name}/refresh` compares it to find a plugin replaced in storage. */
+    public var version: String
     /** The oldest portal version the plugin declares it works with. It is a claim from the manifest and is not  enforced, so a plugin can be loaded on an older portal and simply misbehave; compare it with the `version`  of `GET api/2.0/settings`. */
     public var minDocSpaceVersion: String?
     /** The plugin's description from its manifest, in the language the manifest was written in. The translations  of it are in `descriptionLocale`. */
-    public var description: String?
+    public var description: String
     /** The licence the plugin is published under, as its manifest states it. Nothing checks it. */
-    public var license: String?
+    public var license: String
     /** Who wrote the plugin, as its manifest states it - not the portal member who uploaded it, who is  `createBy`. */
-    public var author: String?
-    /** The plugin's own page, for a person to read more about it. It is empty when the manifest names none. */
-    public var homePage: String?
+    public var author: String
+    /** The plugin's own page, for a person to read more about it. It is an http or https address, left out when the  manifest names none or an address of another kind. */
+    public var homePage: String
     /** The global the plugin registers itself under in the browser once its script has run, which is how a  client reaches it. It is distinct from `name`, the identifier the portal uses. */
-    public var pluginName: String?
+    public var pluginName: String
     /** Which parts of the interface the plugin hooks into, as one comma-separated string rather than a list. */
-    public var scopes: String?
-    /** The plugin's icon exactly as its manifest declares it, which is normally a file name inside the plugin's  own package rather than an absolute address - resolve it against the directory `url` points into. */
-    public var image: String?
-    /** The portal member who uploaded the plugin. For a plugin that ships with the installation it is an empty  profile, since no member put it there. */
+    public var scopes: String
+    /** The plugin's icon, as a path inside the `assets` folder of the package. Resolve it against `assets/` in the  directory `url` points into. It is left out when the manifest names none or anything but a plain path inside  the package. */
+    public var image: String
+    /** The portal member who uploaded the plugin, and for a personal plugin the member who owns it. For a plugin that  ships with the installation it is an empty profile, since no member put it there. */
     public var createBy: EmployeeDto
     /** When the plugin was uploaded. It stays at its zero value for a plugin that ships with the installation. */
     public var createOn: Date
-    /** Whether the portal loads the plugin. It is the state this portal stored, so an installation-wide plugin  can be on for one portal and off for another. */
+    /** Whether the plugin is switched on. It is the state this portal stored, so an installation-wide plugin can be on  for one portal and off for another; for a personal plugin it is the state stored for its owner, by the owner or  by an administrator. */
     public var enabled: Bool
-    /** Whether the plugin ships with the installation rather than having been uploaded here. A system plugin  cannot be deleted through `DELETE api/2.0/settings/webplugins/{name}`, only switched off. */
+    /** Whether the plugin is installation-wide and serves every portal of the installation, whether it ships with  the installation or a self-hosted installation uploaded it with `system`. */
     public var system: Bool
-    /** The address of the plugin's script, which a client loads to run it. It ends in a `hash` query taken from  `version`, so the address changes whenever the plugin is updated and an old one may be cached. */
-    public var url: String?
+    /** Whether the plugin is a member's personal plugin rather than a portal or installation-wide one. Its owner  addresses it with `personal=true`. */
+    public var personal: Bool
+    /** The address of the plugin's script, which a client loads to run it. It ends in a `hash` query built from the  upload time and `version`, so it changes with every upload and every new version, and a browser never runs a  copy cached from an earlier one; a plugin whose manifest carries no upload time takes it from `version` alone,  and one with neither has no `hash`.  The files of a personal plugin are served to its owner only. */
+    public var url: String
     /** The absolute address of the plugin's stylesheet, empty for a plugin that ships none. */
-    public var cssUrl: String?
-    /** The settings string the portal keeps for the plugin, stored and returned verbatim - only the plugin knows  its shape. It is empty until `PUT api/2.0/settings/webplugins/{name}` saves one. */
-    public var settings: String?
+    public var cssUrl: String
+    /** The domains the plugin's manifest declares for the Content Security Policy, comma-separated as the manifest  lists them, and an empty string for a plugin that declares none. */
+    public var cspDomains: String
     /** The plugin's name translated, keyed by culture name. A culture that is missing falls back to `name`, and  the whole map is empty for a plugin that ships no translations. */
-    public var nameLocale: [String: String?]?
+    public var nameLocale: [String: String]?
     /** The plugin's description translated, keyed the same way as `nameLocale` and falling back to  `description`. */
-    public var descriptionLocale: [String: String?]?
+    public var descriptionLocale: [String: String]?
     /** How the script at `url` is to be loaded - as an ES module or as a classic script. It is empty for a  plugin whose manifest does not say, which a client treats as a classic script. */
     public var runtime: String?
+    /** The settings string saved for the plugin, by the portal or, for a personal plugin, by its owner. Only the  plugin knows its shape. It is empty until `PUT api/2.0/settings/webplugins/{name}` saves one, and the settings  of a personal plugin are returned to its owner only. */
+    public var settings: String?
 
-    public init(name: String?, version: String?, minDocSpaceVersion: String? = nil, description: String?, license: String?, author: String?, homePage: String?, pluginName: String?, scopes: String?, image: String?, createBy: EmployeeDto, createOn: Date, enabled: Bool, system: Bool, url: String?, cssUrl: String?, settings: String?, nameLocale: [String: String?]? = nil, descriptionLocale: [String: String?]? = nil, runtime: String? = nil) {
+    public init(name: String, version: String, minDocSpaceVersion: String? = nil, description: String, license: String, author: String, homePage: String, pluginName: String, scopes: String, image: String, createBy: EmployeeDto, createOn: Date, enabled: Bool, system: Bool, personal: Bool, url: String, cssUrl: String, cspDomains: String, nameLocale: [String: String]? = nil, descriptionLocale: [String: String]? = nil, runtime: String? = nil, settings: String?) {
         self.name = name
         self.version = version
         self.minDocSpaceVersion = minDocSpaceVersion
@@ -73,12 +77,14 @@ public struct WebPluginDto: Sendable, Codable, Hashable {
         self.createOn = createOn
         self.enabled = enabled
         self.system = system
+        self.personal = personal
         self.url = url
         self.cssUrl = cssUrl
-        self.settings = settings
+        self.cspDomains = cspDomains
         self.nameLocale = nameLocale
         self.descriptionLocale = descriptionLocale
         self.runtime = runtime
+        self.settings = settings
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -96,12 +102,14 @@ public struct WebPluginDto: Sendable, Codable, Hashable {
         case createOn
         case enabled
         case system
+        case personal
         case url
         case cssUrl
-        case settings
+        case cspDomains
         case nameLocale
         case descriptionLocale
         case runtime
+        case settings
     }
 
     // Encodable protocol methods
@@ -122,12 +130,14 @@ public struct WebPluginDto: Sendable, Codable, Hashable {
         try container.encode(createOn, forKey: .createOn)
         try container.encode(enabled, forKey: .enabled)
         try container.encode(system, forKey: .system)
+        try container.encode(personal, forKey: .personal)
         try container.encode(url, forKey: .url)
         try container.encode(cssUrl, forKey: .cssUrl)
-        try container.encode(settings, forKey: .settings)
+        try container.encode(cspDomains, forKey: .cspDomains)
         try container.encodeIfPresent(nameLocale, forKey: .nameLocale)
         try container.encodeIfPresent(descriptionLocale, forKey: .descriptionLocale)
         try container.encodeIfPresent(runtime, forKey: .runtime)
+        try container.encode(settings, forKey: .settings)
     }
 }
 

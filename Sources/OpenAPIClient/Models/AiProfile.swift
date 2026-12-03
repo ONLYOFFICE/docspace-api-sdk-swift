@@ -37,12 +37,16 @@ public struct AiProfile: Sendable, Codable, Hashable {
     public var reasoning: Bool?
     /** What the model can do with extended thinking, as the provider's catalogue reported it when the profile was saved; the effort choices in the chat follow it. When absent, the abilities are taken from the model ID. */
     public var reasoningSupport: AiReasoningSupport?
+    /** Size of the selected model's context window in tokens, as the provider's catalogue reported it at save time (see `Model.contextWindow`). The engine's history compaction measures the thread against it; when absent the id-based table answers, and when that has no row either, `CompactionOptions.defaultContextWindow`. Hosts persist it with the rest of the profile. */
+    public var contextWindow: Double?
     /** Bitmask of capabilities supported by the selected model. */
     public var capabilities: Double?
     /** Result of the live tool-capability probe performed at create time and on changes to `modelId` / `providerType` / `baseUrl`. `undefined` means the probe has never run for this profile (legacy record). */
     public var canUseTool: Bool?
     /** Result of the live Responses-API probe (parallel to `canUseTool`). `true` means the model speaks `/v1/responses` and the OpenAI provider must route through `client.responses.create` — required for gpt-5+ reasoning models that reject `reasoning_effort` together with `tools` on `/v1/chat/completions`. Probed at create time and whenever `modelId` / `providerType` / `baseUrl` change. `undefined` means the probe never ran (legacy record) — readers treat that as `false`. */
     public var useResponsesApi: Bool?
+    /** Whether the provider took a tool sent with `strict: true` in the profile probe. Then tools with a closed schema go out strict. `undefined` (never probed) means no strict. */
+    public var strictTools: Bool?
     /** Whether this profile uses a cloud-hosted provider (e.g. ONLYOFFICE DocSpace). */
     public var isCloudProvider: Bool?
     /** Whether the chat client sends this profile's provider requests through the portal's proxy instead of directly. Has no effect when no proxy is configured. */
@@ -50,7 +54,7 @@ public struct AiProfile: Sendable, Codable, Hashable {
     /** Creation timestamp (ms since epoch). Used to sort the AI models list newest-first. */
     public var createdAt: Double?
 
-    public init(id: String, name: String, providerType: AiProviderType, basedOn: AiBuiltinProviderType? = nil, baseUrl: String, key: String? = nil, headers: [String: String]? = nil, modelId: String, reasoning: Bool? = nil, reasoningSupport: AiReasoningSupport? = nil, capabilities: Double? = nil, canUseTool: Bool? = nil, useResponsesApi: Bool? = nil, isCloudProvider: Bool? = nil, useProxy: Bool? = nil, createdAt: Double? = nil) {
+    public init(id: String, name: String, providerType: AiProviderType, basedOn: AiBuiltinProviderType? = nil, baseUrl: String, key: String? = nil, headers: [String: String]? = nil, modelId: String, reasoning: Bool? = nil, reasoningSupport: AiReasoningSupport? = nil, contextWindow: Double? = nil, capabilities: Double? = nil, canUseTool: Bool? = nil, useResponsesApi: Bool? = nil, strictTools: Bool? = nil, isCloudProvider: Bool? = nil, useProxy: Bool? = nil, createdAt: Double? = nil) {
         self.id = id
         self.name = name
         self.providerType = providerType
@@ -61,9 +65,11 @@ public struct AiProfile: Sendable, Codable, Hashable {
         self.modelId = modelId
         self.reasoning = reasoning
         self.reasoningSupport = reasoningSupport
+        self.contextWindow = contextWindow
         self.capabilities = capabilities
         self.canUseTool = canUseTool
         self.useResponsesApi = useResponsesApi
+        self.strictTools = strictTools
         self.isCloudProvider = isCloudProvider
         self.useProxy = useProxy
         self.createdAt = createdAt
@@ -80,9 +86,11 @@ public struct AiProfile: Sendable, Codable, Hashable {
         case modelId
         case reasoning
         case reasoningSupport
+        case contextWindow
         case capabilities
         case canUseTool
         case useResponsesApi
+        case strictTools
         case isCloudProvider
         case useProxy
         case createdAt
@@ -102,9 +110,11 @@ public struct AiProfile: Sendable, Codable, Hashable {
         try container.encode(modelId, forKey: .modelId)
         try container.encodeIfPresent(reasoning, forKey: .reasoning)
         try container.encodeIfPresent(reasoningSupport, forKey: .reasoningSupport)
+        try container.encodeIfPresent(contextWindow, forKey: .contextWindow)
         try container.encodeIfPresent(capabilities, forKey: .capabilities)
         try container.encodeIfPresent(canUseTool, forKey: .canUseTool)
         try container.encodeIfPresent(useResponsesApi, forKey: .useResponsesApi)
+        try container.encodeIfPresent(strictTools, forKey: .strictTools)
         try container.encodeIfPresent(isCloudProvider, forKey: .isCloudProvider)
         try container.encodeIfPresent(useProxy, forKey: .useProxy)
         try container.encodeIfPresent(createdAt, forKey: .createdAt)

@@ -14,8 +14,9 @@
 //  limitations under the License.
 import Foundation
 
-/** [-18 - AISearch, -16 - DocsCloudDevPack, -15 - DocsCloud, -14 - Admin, -13 - AITools, -12 - Backup, -11 - Storage] */
+/** [-19 - AdminYear, -18 - AISearch, -16 - DocsCloudDevPack, -15 - DocsCloud, -14 - Admin, -13 - AITools, -12 - Backup, -11 - Storage] */
 public enum TenantWalletService: Int, Sendable, Codable, CaseIterable {
+    case AdminYear = -19
     case AISearch = -18
     case DocsCloudDevPack = -16
     case DocsCloud = -15

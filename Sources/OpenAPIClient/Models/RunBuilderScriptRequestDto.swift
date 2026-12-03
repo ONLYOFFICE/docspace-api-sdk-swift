@@ -22,7 +22,7 @@ public struct RunBuilderScriptRequestDto: Sendable, Codable, Hashable {
     public var script: String?
     /** The id of the folder for the produced files that `outputs` does not list, as reported by a folder listing  such as `GET api/2.0/files/{folderId}`. */
     public var folderId: Int?
-    /** Destinations of the produced files, keyed by the name the script saves each one under - the second argument of  `builder.SaveFile(docx, result.docx)`. */
+    /** Destinations of the produced files, keyed by the name the script saves each one under - the second argument of  `builder.SaveFile(docx, result.docx)`, written as a literal. */
     public var outputs: [String: RunBuilderScriptOutputRequest]?
     public var argument: RunBuilderScriptRequestDtoArgument?
 

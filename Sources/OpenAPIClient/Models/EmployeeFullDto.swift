@@ -45,7 +45,7 @@ public struct EmployeeFullDto: Sendable, Codable, Hashable {
     public var userName: String?
     /** The user email. */
     public var email: String?
-    /** The list of user contacts. */
+    /** The list of user contacts. Not returned to a User or a Guest for another account, as they have no access to  the contacts of the portal. */
     public var contacts: [Contact]?
     /** The user status. */
     public var status: EmployeeStatus?
@@ -55,11 +55,11 @@ public struct EmployeeFullDto: Sendable, Codable, Hashable {
     public var terminated: ApiDateTime?
     /** The user department. */
     public var department: String?
-    /** The list of user groups. */
+    /** The list of user groups. Not returned to a User or a Guest for another account. */
     public var groups: [GroupSummaryDto]?
-    /** The user location. */
+    /** The user location. Not returned to a User or a Guest for another account. */
     public var location: String?
-    /** The user notes. */
+    /** The user notes. Not returned to a User or a Guest for another account. */
     public var notes: String?
     /** Specifies if the user is an administrator or not. */
     public var isAdmin: Bool?
@@ -77,9 +77,9 @@ public struct EmployeeFullDto: Sendable, Codable, Hashable {
     public var isCollaborator: Bool?
     /** The user culture code. */
     public var cultureName: String?
-    /** The user mobile phone number. */
+    /** The user mobile phone number. Not returned to a User or a Guest for another account. */
     public var mobilePhone: String?
-    /** The mobile phone activation status. */
+    /** The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them. */
     public var mobilePhoneActivationStatus: MobilePhoneActivationStatus?
     /** Specifies if the SSO settings are enabled for the user or not. */
     public var isSSO: Bool?

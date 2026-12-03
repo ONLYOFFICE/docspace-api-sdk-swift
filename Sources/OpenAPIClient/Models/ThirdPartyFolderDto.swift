@@ -31,6 +31,8 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
     public var sharedForUser: Bool?
     /** Whether one of the entry's links is open to people outside the portal, as opposed to a link that only its own  members can follow. This is the flag to watch when the concern is who can reach the content from outside. */
     public var sharedExternal: Bool?
+    /** For a private room or an item in one, read by the room owner or a room manager: how many external links are set  on this entry itself, not counting revoked or expired ones and links of the folders around it. A link that a gate  keeps closed (an archived room, the portal setting) still counts. The field is absent for every other reader and  entry. */
+    public var externalLinksCount: Int?
     /** Whether the entry is reachable because the room or folder around it is shared, rather than through rights of  its own. A copy or a move takes the entry out of that scope. */
     public var parentShared: Bool?
     /** A shortened address that opens the entry through the link it is being read with. It is an empty string  whenever no link applies, which is the usual case for a member browsing their own rooms. */
@@ -96,9 +98,9 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
     public var metadataMatches: [MetadataMatchDto]?
     /** The folder this one is listed in. For a room it is the root of the section the room lives in, and for an entry  opened through a sharing link whose real parent the caller may not read it is the root of the section with the  entries shared with them. */
     public var parentId: String?
-    /** How many files lie directly in the folder, without counting the subfolders. The roots of the `Rooms`, room  templates, default templates and AI agents sections always report 0, because the number is not collected for  them. */
+    /** How many files lie directly in the folder, without counting the subfolders. Always 0 for an AI project, whose  files no listing shows, and for the roots of the `Rooms`, room templates, default templates, AI agents and AI  rooms sections, for which the number is not collected. */
     public var filesCount: Int?
-    /** How many subfolders lie directly in the folder. For an AI room the two service subfolders it always holds are  subtracted, so the number matches what a listing of it shows, and the roots of the `Rooms`, templates and AI  agents sections report 0. */
+    /** How many subfolders lie directly in the folder. For an AI room the two service subfolders it always holds are  subtracted, so the number matches what a listing of it shows. Always 0 for an AI project, whose thread folders  no listing shows, and for the roots of the `Rooms`, room templates, default templates, AI agents and AI rooms  sections. */
     public var foldersCount: Int?
     /** Whether the caller may hand out access to the folder. It is filled in only for the folder a folder-contents  answer is about, and is null in every other answer, so null says nothing about the sharing rights. */
     public var isShareable: Bool?
@@ -132,7 +134,7 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
     public var quotaLimit: Int64?
     /** Whether `quotaLimit` is a limit set on this room (true) or the portal default for rooms (false). Null exactly  when `quotaLimit` is null. */
     public var isCustomQuota: Bool?
-    /** How much the files of the room take, in bytes, as of the last time the counter was recomputed. The counter is  refreshed when a file operation finishes, so a read right after an upload or a deletion can still report the  previous figure. Null for a folder that is not a room. */
+    /** How much the files of the room take, in bytes, as of the last time the counter was recomputed. The counter is  refreshed when a file operation finishes, so a read right after an upload or a deletion can still report the  previous figure. Null for a folder that is not a room, and for an AI project the caller may not edit: the files  of a project belong to the members who added them, so only who manages the project sees their total. */
     public var usedSpace: Int64?
     /** Whether the sharing link the folder was opened through asks for a password that has not been entered yet.  While it is true the contents stay unreadable; send the password to `POST api/2.0/files/share/{key}/password`  first. Null when the folder was not reached through a link. */
     public var passwordProtected: Bool?
@@ -149,8 +151,10 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
     public var sendFormToExternalDB: Bool?
     /** The form the completed copies in this folder were filled from, taken from the copy submitted last. Null while  the folder holds no completed copy, and for every folder that does not collect them. */
     public var originalFormId: Int?
+    /** How many AI projects use the room as a source. Every project the room is linked to is counted, the ones the  caller may not read included, so the number can be higher than the list of `GET  api/2.0/files/rooms/{id}/projects` is long. 0 means that no project uses the room. Filled in for a Knowledge  and an Instructions room only: null for every other room type, an AI project included, and for a folder that  is not a room. */
+    public var linkedProjectsCount: Int?
 
-    public init(title: String? = nil, access: FileShare? = nil, sharedBy: EmployeeDto? = nil, ownedBy: EmployeeDto? = nil, shared: Bool? = nil, sharedForUser: Bool? = nil, sharedExternal: Bool? = nil, parentShared: Bool? = nil, shortWebUrl: String? = nil, created: ApiDateTime? = nil, createdBy: EmployeeDto? = nil, updated: ApiDateTime? = nil, autoDelete: ApiDateTime? = nil, rootFolderType: FolderType? = nil, parentRoomType: FolderType? = nil, updatedBy: EmployeeDto? = nil, providerItem: Bool? = nil, providerKey: String? = nil, providerId: Int? = nil, order: String? = nil, isFavorite: Bool? = nil, fileEntryType: FileEntryType? = nil, entryKind: String? = nil, id: String? = nil, rootFolderId: String? = nil, originId: String? = nil, originRoomId: String? = nil, originTitle: String? = nil, originRoomTitle: String? = nil, canShare: Bool? = nil, shareSettings: FileEntryDtoAllOfShareSettings? = nil, security: FileEntryDtoAllOfSecurity? = nil, availableShareRights: FileEntryDtoAllOfAvailableShareRights? = nil, requestToken: String? = nil, external: Bool? = nil, expirationDate: ApiDateTime? = nil, isLinkExpired: Bool? = nil, assignedMetadataTemplates: [Int]? = nil, hasMetadataFields: Bool? = nil, metadataMatches: [MetadataMatchDto]? = nil, parentId: String? = nil, filesCount: Int? = nil, foldersCount: Int? = nil, isShareable: Bool? = nil, new: Int? = nil, mute: Bool? = nil, tags: [String]? = nil, logo: LogoDto? = nil, pinned: Bool? = nil, roomType: RoomType? = nil, _private: Bool? = nil, indexing: Bool? = nil, denyDownload: Bool? = nil, lifetime: RoomDataLifetimeDto? = nil, watermark: WatermarkDto? = nil, type: FolderType? = nil, inRoom: Bool? = nil, quotaLimit: Int64? = nil, isCustomQuota: Bool? = nil, usedSpace: Int64? = nil, passwordProtected: Bool? = nil, expired: Bool? = nil, chatSettings: ChatSettingsDto? = nil, rootRoomType: RoomType? = nil, saveFormAsXLSX: Bool? = nil, sendFormToExternalDB: Bool? = nil, originalFormId: Int? = nil) {
+    public init(title: String? = nil, access: FileShare? = nil, sharedBy: EmployeeDto? = nil, ownedBy: EmployeeDto? = nil, shared: Bool? = nil, sharedForUser: Bool? = nil, sharedExternal: Bool? = nil, externalLinksCount: Int? = nil, parentShared: Bool? = nil, shortWebUrl: String? = nil, created: ApiDateTime? = nil, createdBy: EmployeeDto? = nil, updated: ApiDateTime? = nil, autoDelete: ApiDateTime? = nil, rootFolderType: FolderType? = nil, parentRoomType: FolderType? = nil, updatedBy: EmployeeDto? = nil, providerItem: Bool? = nil, providerKey: String? = nil, providerId: Int? = nil, order: String? = nil, isFavorite: Bool? = nil, fileEntryType: FileEntryType? = nil, entryKind: String? = nil, id: String? = nil, rootFolderId: String? = nil, originId: String? = nil, originRoomId: String? = nil, originTitle: String? = nil, originRoomTitle: String? = nil, canShare: Bool? = nil, shareSettings: FileEntryDtoAllOfShareSettings? = nil, security: FileEntryDtoAllOfSecurity? = nil, availableShareRights: FileEntryDtoAllOfAvailableShareRights? = nil, requestToken: String? = nil, external: Bool? = nil, expirationDate: ApiDateTime? = nil, isLinkExpired: Bool? = nil, assignedMetadataTemplates: [Int]? = nil, hasMetadataFields: Bool? = nil, metadataMatches: [MetadataMatchDto]? = nil, parentId: String? = nil, filesCount: Int? = nil, foldersCount: Int? = nil, isShareable: Bool? = nil, new: Int? = nil, mute: Bool? = nil, tags: [String]? = nil, logo: LogoDto? = nil, pinned: Bool? = nil, roomType: RoomType? = nil, _private: Bool? = nil, indexing: Bool? = nil, denyDownload: Bool? = nil, lifetime: RoomDataLifetimeDto? = nil, watermark: WatermarkDto? = nil, type: FolderType? = nil, inRoom: Bool? = nil, quotaLimit: Int64? = nil, isCustomQuota: Bool? = nil, usedSpace: Int64? = nil, passwordProtected: Bool? = nil, expired: Bool? = nil, chatSettings: ChatSettingsDto? = nil, rootRoomType: RoomType? = nil, saveFormAsXLSX: Bool? = nil, sendFormToExternalDB: Bool? = nil, originalFormId: Int? = nil, linkedProjectsCount: Int? = nil) {
         self.title = title
         self.access = access
         self.sharedBy = sharedBy
@@ -158,6 +162,7 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
         self.shared = shared
         self.sharedForUser = sharedForUser
         self.sharedExternal = sharedExternal
+        self.externalLinksCount = externalLinksCount
         self.parentShared = parentShared
         self.shortWebUrl = shortWebUrl
         self.created = created
@@ -218,6 +223,7 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
         self.saveFormAsXLSX = saveFormAsXLSX
         self.sendFormToExternalDB = sendFormToExternalDB
         self.originalFormId = originalFormId
+        self.linkedProjectsCount = linkedProjectsCount
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -228,6 +234,7 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
         case shared
         case sharedForUser
         case sharedExternal
+        case externalLinksCount
         case parentShared
         case shortWebUrl
         case created
@@ -288,6 +295,7 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
         case saveFormAsXLSX
         case sendFormToExternalDB
         case originalFormId
+        case linkedProjectsCount
     }
 
     // Encodable protocol methods
@@ -301,6 +309,7 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(shared, forKey: .shared)
         try container.encodeIfPresent(sharedForUser, forKey: .sharedForUser)
         try container.encodeIfPresent(sharedExternal, forKey: .sharedExternal)
+        try container.encodeIfPresent(externalLinksCount, forKey: .externalLinksCount)
         try container.encodeIfPresent(parentShared, forKey: .parentShared)
         try container.encodeIfPresent(shortWebUrl, forKey: .shortWebUrl)
         try container.encodeIfPresent(created, forKey: .created)
@@ -361,6 +370,7 @@ public struct ThirdPartyFolderDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(saveFormAsXLSX, forKey: .saveFormAsXLSX)
         try container.encodeIfPresent(sendFormToExternalDB, forKey: .sendFormToExternalDB)
         try container.encodeIfPresent(originalFormId, forKey: .originalFormId)
+        try container.encodeIfPresent(linkedProjectsCount, forKey: .linkedProjectsCount)
     }
 }
 

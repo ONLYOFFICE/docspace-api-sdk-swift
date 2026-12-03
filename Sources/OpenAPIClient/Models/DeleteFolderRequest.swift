@@ -17,7 +17,7 @@ import Foundation
 /** How a folder is to be deleted. */
 public struct DeleteFolderRequest: Sendable, Codable, Hashable {
 
-    /** Whether the deletion waits for the editing sessions on the contents to end: with true a folder somebody is  working in is removed once they are done, with false the deletion starts at once. */
+    /** Whether `GET api/2.0/files/fileops` keeps the finished deletion: `true` removes it from that list, so its  result cannot be read; `false` keeps it there. */
     public var deleteAfter: Bool?
     /** Whether the folder is discarded for good instead of being moved to the Trash section: with false it can be  restored from Trash, with true it cannot be recovered. Inside a room there is no Trash and the deletion is  final either way. */
     public var immediately: Bool?

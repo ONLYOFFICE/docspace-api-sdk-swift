@@ -41,6 +41,8 @@ public struct ThirdPartyConfigurationDto: Sendable, Codable, Hashable {
     public var fillingStatus: Bool?
     /** Which filling button the editor offers: none at all, sharing the form out for others to fill, starting a  filling session, or starting one inside the form-filling room. */
     public var startFillingMode: StartFillingMode?
+    /** True when the editor should report the form fields renamed while the original form of a form-filling room is  edited, which is exactly when `PUT api/2.0/files/file/{fileId}/fieldchanges` accepts the reports. It is false  when the form is opened for viewing or filling, when the caller may not edit it, for a copy of a form, outside  a form-filling room, and with Document Server Community Edition, whose editors cannot tell the fields of the  open form. */
+    public var trackFormFieldChanges: Bool?
     /** Identifies the filling session this opening belongs to, and is empty when the document is not opened as part  of one. Submissions made in the editor are collected under it. */
     public var fillingSessionId: String?
     /** Names the quota that ran out - the user, the room or the portal - and is set only when the document had to be  opened read-only because of it. */
@@ -48,7 +50,7 @@ public struct ThirdPartyConfigurationDto: Sendable, Codable, Hashable {
     /** The generation the editor should run as soon as the document opens. It is set only for a document an AI agent  produced and left waiting for its content, and is empty for every other file. */
     public var generationToolCallState: EditorToolCallStateDto?
 
-    public init(document: DocumentConfigDto, documentType: String?, editorConfig: EditorConfigurationDto, editorType: EditorType, editorUrl: String?, token: String? = nil, type: String? = nil, file: ThirdPartyFileDto, errorMessage: String? = nil, startFilling: Bool? = nil, fillingStatus: Bool? = nil, startFillingMode: StartFillingMode? = nil, fillingSessionId: String? = nil, quotaExceededScope: QuotaScope? = nil, generationToolCallState: EditorToolCallStateDto? = nil) {
+    public init(document: DocumentConfigDto, documentType: String?, editorConfig: EditorConfigurationDto, editorType: EditorType, editorUrl: String?, token: String? = nil, type: String? = nil, file: ThirdPartyFileDto, errorMessage: String? = nil, startFilling: Bool? = nil, fillingStatus: Bool? = nil, startFillingMode: StartFillingMode? = nil, trackFormFieldChanges: Bool? = nil, fillingSessionId: String? = nil, quotaExceededScope: QuotaScope? = nil, generationToolCallState: EditorToolCallStateDto? = nil) {
         self.document = document
         self.documentType = documentType
         self.editorConfig = editorConfig
@@ -61,6 +63,7 @@ public struct ThirdPartyConfigurationDto: Sendable, Codable, Hashable {
         self.startFilling = startFilling
         self.fillingStatus = fillingStatus
         self.startFillingMode = startFillingMode
+        self.trackFormFieldChanges = trackFormFieldChanges
         self.fillingSessionId = fillingSessionId
         self.quotaExceededScope = quotaExceededScope
         self.generationToolCallState = generationToolCallState
@@ -79,6 +82,7 @@ public struct ThirdPartyConfigurationDto: Sendable, Codable, Hashable {
         case startFilling
         case fillingStatus
         case startFillingMode
+        case trackFormFieldChanges
         case fillingSessionId
         case quotaExceededScope
         case generationToolCallState
@@ -100,6 +104,7 @@ public struct ThirdPartyConfigurationDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(startFilling, forKey: .startFilling)
         try container.encodeIfPresent(fillingStatus, forKey: .fillingStatus)
         try container.encodeIfPresent(startFillingMode, forKey: .startFillingMode)
+        try container.encodeIfPresent(trackFormFieldChanges, forKey: .trackFormFieldChanges)
         try container.encodeIfPresent(fillingSessionId, forKey: .fillingSessionId)
         try container.encodeIfPresent(quotaExceededScope, forKey: .quotaExceededScope)
         try container.encodeIfPresent(generationToolCallState, forKey: .generationToolCallState)

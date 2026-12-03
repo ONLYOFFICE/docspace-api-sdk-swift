@@ -31,8 +31,6 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
     public var extraCharge: Double?
     /** The resulting service price. */
     public var servicePrice: Double?
-    /** The quota the price is set for. */
-    public var quota: Double?
     /** The period the price is effective in. */
     public var timeBound: TimeBoundDto?
     /** The price status. */
@@ -44,7 +42,7 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
     /** The discount category. */
     public var discountCategory: DiscountCategoryDto?
 
-    public init(id: Int? = nil, accountNumber: Int? = nil, serviceId: Int? = nil, timeUnit: PriceTimeUnit? = nil, costPrice: Double? = nil, extraCharge: Double? = nil, servicePrice: Double? = nil, quota: Double? = nil, timeBound: TimeBoundDto? = nil, status: PriceStatus? = nil, created: Date? = nil, discountCategoryId: Int? = nil, discountCategory: DiscountCategoryDto? = nil) {
+    public init(id: Int? = nil, accountNumber: Int? = nil, serviceId: Int? = nil, timeUnit: PriceTimeUnit? = nil, costPrice: Double? = nil, extraCharge: Double? = nil, servicePrice: Double? = nil, timeBound: TimeBoundDto? = nil, status: PriceStatus? = nil, created: Date? = nil, discountCategoryId: Int? = nil, discountCategory: DiscountCategoryDto? = nil) {
         self.id = id
         self.accountNumber = accountNumber
         self.serviceId = serviceId
@@ -52,7 +50,6 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
         self.costPrice = costPrice
         self.extraCharge = extraCharge
         self.servicePrice = servicePrice
-        self.quota = quota
         self.timeBound = timeBound
         self.status = status
         self.created = created
@@ -68,7 +65,6 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
         case costPrice
         case extraCharge
         case servicePrice
-        case quota
         case timeBound
         case status
         case created
@@ -87,7 +83,6 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(costPrice, forKey: .costPrice)
         try container.encodeIfPresent(extraCharge, forKey: .extraCharge)
         try container.encodeIfPresent(servicePrice, forKey: .servicePrice)
-        try container.encodeIfPresent(quota, forKey: .quota)
         try container.encodeIfPresent(timeBound, forKey: .timeBound)
         try container.encodeIfPresent(status, forKey: .status)
         try container.encodeIfPresent(created, forKey: .created)

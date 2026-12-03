@@ -15,14 +15,14 @@
 import Foundation
 
 /** Why a round failed or stopped early, as the message status and the stream report it: a stable `code`, a message safe to show the user, and the cause when there is one. */
-public struct AiChatErrorPayload: Sendable, Codable, Hashable {
+public final class AiChatErrorPayload: @unchecked Sendable, Codable, Hashable {
 
     /** Stable machine-readable code. One of a canonical set — `auth`, `model_not_found`, `rate_limit`, `timeout`, `network`, `bad_request`, `server`, `not_found`, `insufficient_funds`, `aborted`, `unknown` — or a provider-specific string when the SDK supplies one verbatim. */
-    public var code: String
+    public private(set) var code: String
     /** Human-readable, end-user-safe message. */
-    public var message: String
+    public private(set) var message: String
     /** Optional nested cause, normalized through the same helper. */
-    public var cause: AiChatErrorPayload?
+    public private(set) var cause: AiChatErrorPayload?
 
     public init(code: String, message: String, cause: AiChatErrorPayload? = nil) {
         self.code = code
@@ -43,6 +43,20 @@ public struct AiChatErrorPayload: Sendable, Codable, Hashable {
         try container.encode(code, forKey: .code)
         try container.encode(message, forKey: .message)
         try container.encodeIfPresent(cause, forKey: .cause)
+    }
+
+    public static func == (lhs: AiChatErrorPayload, rhs: AiChatErrorPayload) -> Bool {
+        lhs.code == rhs.code &&
+        lhs.message == rhs.message &&
+        lhs.cause == rhs.cause
+        
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(code.hashValue)
+        hasher.combine(message.hashValue)
+        hasher.combine(cause?.hashValue)
+        
     }
 }
 

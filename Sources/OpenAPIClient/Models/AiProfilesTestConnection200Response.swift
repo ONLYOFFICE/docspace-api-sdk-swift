@@ -16,13 +16,18 @@ import Foundation
 
 public struct AiProfilesTestConnection200Response: Sendable, Codable, Hashable {
 
+    /** The field of the profile the provider refused, when the engine can tell. */
+    public var field: String?
+    /** Why the test failed. */
     public var message: String?
 
-    public init(message: String? = nil) {
+    public init(field: String? = nil, message: String? = nil) {
+        self.field = field
         self.message = message
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case field
         case message
     }
 
@@ -30,6 +35,7 @@ public struct AiProfilesTestConnection200Response: Sendable, Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(field, forKey: .field)
         try container.encodeIfPresent(message, forKey: .message)
     }
 }

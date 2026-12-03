@@ -18,13 +18,17 @@ public struct AiEditorToolsList200Response: Sendable, Codable, Hashable {
 
     /** The tools the editor may offer, flattened across every server. */
     public var tools: [AiEditorToolsList200ResponseToolsInner]
+    /** The system-prompt fragment the DocSpace tools ship for this catalog - the one the DocSpace chat appends to its own system prompt, such as the knowledge search's instructions. Empty when the tools have none or it could not be read. */
+    public var prompt: String
 
-    public init(tools: [AiEditorToolsList200ResponseToolsInner]) {
+    public init(tools: [AiEditorToolsList200ResponseToolsInner], prompt: String) {
         self.tools = tools
+        self.prompt = prompt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case tools
+        case prompt
     }
 
     // Encodable protocol methods
@@ -32,6 +36,7 @@ public struct AiEditorToolsList200Response: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(tools, forKey: .tools)
+        try container.encode(prompt, forKey: .prompt)
     }
 }
 

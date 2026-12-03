@@ -93,7 +93,7 @@ public struct SettingsDto: Sendable, Codable, Hashable {
     public var userNameRegex: String?
     /** How many invitations the portal may still send in the current window. Filled in for a signed-in caller  only, and set to the maximum value of a 32-bit integer on an installation that limits nothing. */
     public var invitationLimit: Int?
-    /** What the installation allows to be done with web plugins. Filled in for a signed-in caller only, with all  three flags `false` unless the installation switched plugins on. */
+    /** What the installation allows to be done with web plugins. Filled in for a signed-in caller only, with  `enabled`, `upload` and `delete` `false` unless the installation switched them on. */
     public var plugins: PluginsDto?
     /** What a mobile client needs to hand a document link over to the installed application instead of opening it  in the browser. Its fields are empty strings when the installation configures no application. */
     public var deepLink: DeepLinkDto

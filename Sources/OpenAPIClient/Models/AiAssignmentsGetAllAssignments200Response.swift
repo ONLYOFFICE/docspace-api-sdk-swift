@@ -16,14 +16,14 @@ import Foundation
 
 public enum AiAssignmentsGetAllAssignments200Response: Sendable, Codable, Hashable, ParameterConvertible {
     case typeAiAssignmentsExpanded(AiAssignmentsExpanded)
-    case typeArrayOfString: String([String: String])
+    case typeDictionaryOfString([String: String])
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
         case .typeAiAssignmentsExpanded(let value):
             try container.encode(value)
-        case .typeArrayOfString: String(let value):
+        case .typeDictionaryOfString(let value):
             try container.encode(value)
         }
     }
@@ -33,7 +33,7 @@ public enum AiAssignmentsGetAllAssignments200Response: Sendable, Codable, Hashab
         if let value = try? container.decode(AiAssignmentsExpanded.self) {
             self = .typeAiAssignmentsExpanded(value)
         } else if let value = try? container.decode([String: String].self) {
-            self = .typeArrayOfString: String(value)
+            self = .typeDictionaryOfString(value)
         } else {
             throw DecodingError.typeMismatch(Self.Type.self, .init(codingPath: decoder.codingPath, debugDescription: "Unable to decode instance of AiAssignmentsGetAllAssignments200Response"))
         }
@@ -43,7 +43,7 @@ public enum AiAssignmentsGetAllAssignments200Response: Sendable, Codable, Hashab
         switch self {
         case .typeAiAssignmentsExpanded(let value):
             return encodeIfPossible(value, codableHelper: codableHelper)
-        case .typeArrayOfString: String(let value):
+        case .typeDictionaryOfString(let value):
             return encodeIfPossible(value, codableHelper: codableHelper)
         }
     }

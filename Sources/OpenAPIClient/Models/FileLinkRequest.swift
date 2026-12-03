@@ -19,6 +19,7 @@ public struct FileLinkRequest: Sendable, Codable, Hashable {
 
     public static let titleRule = StringRule(minLength: 0, maxLength: 255, pattern: nil)
     public static let passwordRule = StringRule(minLength: 0, maxLength: 255, pattern: nil)
+    public static let linkPrivateKeyEncRule = StringRule(minLength: 0, maxLength: 4096, pattern: nil)
     /** The link to rewrite, as reported by `GET api/2.0/files/file/{id}/links`. An identifier that is not yet in use,  the empty one included, creates a link instead. */
     public var linkId: UUID?
     /** The rights the link grants to whoever follows it. The value that denies everything revokes the link. */
@@ -35,8 +36,18 @@ public struct FileLinkRequest: Sendable, Codable, Hashable {
     public var denyDownload: Bool?
     /** The secret a visitor has to type before the file opens; left out, the link opens without one. */
     public var password: String?
+    /** For an item of a private room: the public X25519 key of the link, made by the creator's browser, as base64 of  32 bytes. */
+    public var linkPublicKey: String?
+    /** For an item of a private room: the private key of the link, sealed by the creator's browser under the secret that  stays after `#` in the link's address, and with the password when the link has one. */
+    public var linkPrivateKeyEnc: String?
+    /** For an item of a private room: SHA-256 of the proof value derived from the link's secret, as base64 of 32 bytes. */
+    public var linkProofHash: String?
+    /** For an item of a private room: whether a visitor has to type a password, which never reaches the server. */
+    public var passwordRequired: Bool?
+    /** For an item of a private room: the link's secret wrapped by the browser for the room owner and room managers,  one wrap per user, so that each of them can copy the full address later. */
+    public var linkSecretWraps: [LinkSecretWrapRequest]?
 
-    public init(linkId: UUID? = nil, access: FileShare? = nil, expirationDate: ApiDateTime? = nil, title: String? = nil, _internal: Bool? = nil, primary: Bool? = nil, denyDownload: Bool? = nil, password: String? = nil) {
+    public init(linkId: UUID? = nil, access: FileShare? = nil, expirationDate: ApiDateTime? = nil, title: String? = nil, _internal: Bool? = nil, primary: Bool? = nil, denyDownload: Bool? = nil, password: String? = nil, linkPublicKey: String? = nil, linkPrivateKeyEnc: String? = nil, linkProofHash: String? = nil, passwordRequired: Bool? = nil, linkSecretWraps: [LinkSecretWrapRequest]? = nil) {
         self.linkId = linkId
         self.access = access
         self.expirationDate = expirationDate
@@ -45,6 +56,11 @@ public struct FileLinkRequest: Sendable, Codable, Hashable {
         self.primary = primary
         self.denyDownload = denyDownload
         self.password = password
+        self.linkPublicKey = linkPublicKey
+        self.linkPrivateKeyEnc = linkPrivateKeyEnc
+        self.linkProofHash = linkProofHash
+        self.passwordRequired = passwordRequired
+        self.linkSecretWraps = linkSecretWraps
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -56,6 +72,11 @@ public struct FileLinkRequest: Sendable, Codable, Hashable {
         case primary
         case denyDownload
         case password
+        case linkPublicKey
+        case linkPrivateKeyEnc
+        case linkProofHash
+        case passwordRequired
+        case linkSecretWraps
     }
 
     // Encodable protocol methods
@@ -70,6 +91,11 @@ public struct FileLinkRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(primary, forKey: .primary)
         try container.encodeIfPresent(denyDownload, forKey: .denyDownload)
         try container.encodeIfPresent(password, forKey: .password)
+        try container.encodeIfPresent(linkPublicKey, forKey: .linkPublicKey)
+        try container.encodeIfPresent(linkPrivateKeyEnc, forKey: .linkPrivateKeyEnc)
+        try container.encodeIfPresent(linkProofHash, forKey: .linkProofHash)
+        try container.encodeIfPresent(passwordRequired, forKey: .passwordRequired)
+        try container.encodeIfPresent(linkSecretWraps, forKey: .linkSecretWraps)
     }
 }
 

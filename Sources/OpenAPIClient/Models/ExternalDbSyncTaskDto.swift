@@ -19,7 +19,7 @@ public struct ExternalDbSyncTaskDto: Sendable, Codable, Hashable {
 
     /** The identifier of the job, which stays the same while a job for this room exists and is worth quoting when a  failure has to be traced in the portal logs. Polling is done by room, so the value is not needed to read the  state again. */
     public var id: String?
-    /** The message of a failure that stopped the whole job. It is empty while the job is running and after a job that  ended without such a failure; a job that finished with individual forms rejected reports those in `forms` and  leaves this field empty. */
+    /** Why the whole job stopped: the text of a refusal, such as a missing room or a lack of rights, or a generic text  for any other failure, a failed database connection included. It is empty while the job is running and after a  job that ended without such a failure; a job that finished with individual forms rejected reports those in  `forms` and leaves this field empty. */
     public var error: String?
     /** How much of the work is done, from 0 to 100. It advances as the forms of the room are processed one by one, so  it is a usable progress indicator for a room with many forms and jumps straight to the end for a room with  one. */
     public var percentage: Int

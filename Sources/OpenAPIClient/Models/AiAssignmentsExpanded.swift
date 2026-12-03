@@ -18,13 +18,13 @@ import Foundation
 public struct AiAssignmentsExpanded: Sendable, Codable, Hashable {
 
     /** The bound profiles keyed by action type, as `GET api/2.0/ai/profiles/list` describes them. A binding whose profile no longer exists is left out. */
-    public var assignments: [String: AiProfile]
+    public var assignments: [String: AiDocspaceProfile]
     /** How many profiles the portal has. */
     public var profilesTotal: Int
     /** How many of those profiles can chat; a profile without declared capabilities counts as one that can. */
     public var chatProfilesTotal: Int
 
-    public init(assignments: [String: AiProfile], profilesTotal: Int, chatProfilesTotal: Int) {
+    public init(assignments: [String: AiDocspaceProfile], profilesTotal: Int, chatProfilesTotal: Int) {
         self.assignments = assignments
         self.profilesTotal = profilesTotal
         self.chatProfilesTotal = chatProfilesTotal

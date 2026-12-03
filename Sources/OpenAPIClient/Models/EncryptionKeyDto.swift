@@ -21,7 +21,7 @@ public struct EncryptionKeyDto: Sendable, Codable, Hashable {
     public var id: UUID?
     /** The member the pair belongs to. In the key set of a room or of a file this is how the caller tells its own  entries, the ones carrying a private half, from those of the other members. */
     public var userId: UUID?
-    /** When this key material was written. Rotating the pair refreshes it, so it dates the material that is being  reported rather than the first appearance of the identifier. A pair stored before key sets existed (the one with  the all-zero identifier) has no recorded date and reports `0001-01-01T00:00:00` until it is rotated. */
+    /** When this key material was written. Rotating the pair refreshes it, so it dates the material that is being  reported rather than the first appearance of the identifier. A pair stored before key sets existed (the one with  the all-zero identifier) has no recorded date and reports `0001-01-01T00:00:00` until it is rotated. The entry  of a link (`isLink` true) has no date of its own and reports the time of the answer. */
     public var date: Date?
     /** The public half of the pair, the half a client encrypts file keys with. A pair whose public half is missing  is treated as no access and left out of a room's or a file's key set. */
     public var publicKey: String?
@@ -29,14 +29,20 @@ public struct EncryptionKeyDto: Sendable, Codable, Hashable {
     public var privateKeyEnc: String?
     /** The crypto engine this material was issued for, as a braced GUID. The engine is portal-wide, so the same value  comes back for every key of every member. */
     public var cryptoEngineId: String?
+    /** True when the entry is an external link of a private room or of an item in it, not a member's key. Then  `id` and `userId` are the link's id, `publicKey` is its public key, and there is never a private half. A client  wraps the key of a file for each link that covers the file. The field is absent for a member's key. */
+    public var isLink: Bool?
+    /** The key of the file, wrapped for the link by the member who issued it. It is present only on the link entry that  a visitor of a link gets for a file. Null means that no member has wrapped the key for the link yet, so the file  cannot be opened through the link for now. */
+    public var fileKeyEnc: String?
 
-    public init(id: UUID? = nil, userId: UUID? = nil, date: Date? = nil, publicKey: String? = nil, privateKeyEnc: String? = nil, cryptoEngineId: String? = nil) {
+    public init(id: UUID? = nil, userId: UUID? = nil, date: Date? = nil, publicKey: String? = nil, privateKeyEnc: String? = nil, cryptoEngineId: String? = nil, isLink: Bool? = nil, fileKeyEnc: String? = nil) {
         self.id = id
         self.userId = userId
         self.date = date
         self.publicKey = publicKey
         self.privateKeyEnc = privateKeyEnc
         self.cryptoEngineId = cryptoEngineId
+        self.isLink = isLink
+        self.fileKeyEnc = fileKeyEnc
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -46,6 +52,8 @@ public struct EncryptionKeyDto: Sendable, Codable, Hashable {
         case publicKey
         case privateKeyEnc
         case cryptoEngineId
+        case isLink
+        case fileKeyEnc
     }
 
     // Encodable protocol methods
@@ -58,6 +66,8 @@ public struct EncryptionKeyDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(publicKey, forKey: .publicKey)
         try container.encodeIfPresent(privateKeyEnc, forKey: .privateKeyEnc)
         try container.encodeIfPresent(cryptoEngineId, forKey: .cryptoEngineId)
+        try container.encodeIfPresent(isLink, forKey: .isLink)
+        try container.encodeIfPresent(fileKeyEnc, forKey: .fileKeyEnc)
     }
 }
 

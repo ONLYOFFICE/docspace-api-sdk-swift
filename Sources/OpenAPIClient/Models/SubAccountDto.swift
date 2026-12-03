@@ -14,7 +14,7 @@
 //  limitations under the License.
 import Foundation
 
-/** A sub-account of the wallet: its currency and balance. */
+/** A sub-account of the account: one currency and the amount held in it. */
 public struct SubAccountDto: Sendable, Codable, Hashable {
 
     /** The three-character ISO 4217 currency symbol. */

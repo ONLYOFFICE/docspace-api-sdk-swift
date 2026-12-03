@@ -31,6 +31,8 @@ public struct ThirdPartyFileEntryDto: Sendable, Codable, Hashable {
     public var sharedForUser: Bool?
     /** Whether one of the entry's links is open to people outside the portal, as opposed to a link that only its own  members can follow. This is the flag to watch when the concern is who can reach the content from outside. */
     public var sharedExternal: Bool?
+    /** For a private room or an item in one, read by the room owner or a room manager: how many external links are set  on this entry itself, not counting revoked or expired ones and links of the folders around it. A link that a gate  keeps closed (an archived room, the portal setting) still counts. The field is absent for every other reader and  entry. */
+    public var externalLinksCount: Int?
     /** Whether the entry is reachable because the room or folder around it is shared, rather than through rights of  its own. A copy or a move takes the entry out of that scope. */
     public var parentShared: Bool?
     /** A shortened address that opens the entry through the link it is being read with. It is an empty string  whenever no link applies, which is the usual case for a member browsing their own rooms. */
@@ -95,7 +97,7 @@ public struct ThirdPartyFileEntryDto: Sendable, Codable, Hashable {
     /** Where the search text of the listing was met in the metadata of the entry: one item per string value holding  the text, in the order of the fields. Present only in a listing filtered by text, and only for the entries whose  metadata contain it; an entry found by its title alone carries nothing here. */
     public var metadataMatches: [MetadataMatchDto]?
 
-    public init(title: String? = nil, access: FileShare? = nil, sharedBy: EmployeeDto? = nil, ownedBy: EmployeeDto? = nil, shared: Bool? = nil, sharedForUser: Bool? = nil, sharedExternal: Bool? = nil, parentShared: Bool? = nil, shortWebUrl: String? = nil, created: ApiDateTime? = nil, createdBy: EmployeeDto? = nil, updated: ApiDateTime? = nil, autoDelete: ApiDateTime? = nil, rootFolderType: FolderType? = nil, parentRoomType: FolderType? = nil, updatedBy: EmployeeDto? = nil, providerItem: Bool? = nil, providerKey: String? = nil, providerId: Int? = nil, order: String? = nil, isFavorite: Bool? = nil, fileEntryType: FileEntryType? = nil, entryKind: String? = nil, id: String? = nil, rootFolderId: String? = nil, originId: String? = nil, originRoomId: String? = nil, originTitle: String? = nil, originRoomTitle: String? = nil, canShare: Bool? = nil, shareSettings: FileEntryDtoAllOfShareSettings? = nil, security: FileEntryDtoAllOfSecurity? = nil, availableShareRights: FileEntryDtoAllOfAvailableShareRights? = nil, requestToken: String? = nil, external: Bool? = nil, expirationDate: ApiDateTime? = nil, isLinkExpired: Bool? = nil, assignedMetadataTemplates: [Int]? = nil, hasMetadataFields: Bool? = nil, metadataMatches: [MetadataMatchDto]? = nil) {
+    public init(title: String? = nil, access: FileShare? = nil, sharedBy: EmployeeDto? = nil, ownedBy: EmployeeDto? = nil, shared: Bool? = nil, sharedForUser: Bool? = nil, sharedExternal: Bool? = nil, externalLinksCount: Int? = nil, parentShared: Bool? = nil, shortWebUrl: String? = nil, created: ApiDateTime? = nil, createdBy: EmployeeDto? = nil, updated: ApiDateTime? = nil, autoDelete: ApiDateTime? = nil, rootFolderType: FolderType? = nil, parentRoomType: FolderType? = nil, updatedBy: EmployeeDto? = nil, providerItem: Bool? = nil, providerKey: String? = nil, providerId: Int? = nil, order: String? = nil, isFavorite: Bool? = nil, fileEntryType: FileEntryType? = nil, entryKind: String? = nil, id: String? = nil, rootFolderId: String? = nil, originId: String? = nil, originRoomId: String? = nil, originTitle: String? = nil, originRoomTitle: String? = nil, canShare: Bool? = nil, shareSettings: FileEntryDtoAllOfShareSettings? = nil, security: FileEntryDtoAllOfSecurity? = nil, availableShareRights: FileEntryDtoAllOfAvailableShareRights? = nil, requestToken: String? = nil, external: Bool? = nil, expirationDate: ApiDateTime? = nil, isLinkExpired: Bool? = nil, assignedMetadataTemplates: [Int]? = nil, hasMetadataFields: Bool? = nil, metadataMatches: [MetadataMatchDto]? = nil) {
         self.title = title
         self.access = access
         self.sharedBy = sharedBy
@@ -103,6 +105,7 @@ public struct ThirdPartyFileEntryDto: Sendable, Codable, Hashable {
         self.shared = shared
         self.sharedForUser = sharedForUser
         self.sharedExternal = sharedExternal
+        self.externalLinksCount = externalLinksCount
         self.parentShared = parentShared
         self.shortWebUrl = shortWebUrl
         self.created = created
@@ -146,6 +149,7 @@ public struct ThirdPartyFileEntryDto: Sendable, Codable, Hashable {
         case shared
         case sharedForUser
         case sharedExternal
+        case externalLinksCount
         case parentShared
         case shortWebUrl
         case created
@@ -192,6 +196,7 @@ public struct ThirdPartyFileEntryDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(shared, forKey: .shared)
         try container.encodeIfPresent(sharedForUser, forKey: .sharedForUser)
         try container.encodeIfPresent(sharedExternal, forKey: .sharedExternal)
+        try container.encodeIfPresent(externalLinksCount, forKey: .externalLinksCount)
         try container.encodeIfPresent(parentShared, forKey: .parentShared)
         try container.encodeIfPresent(shortWebUrl, forKey: .shortWebUrl)
         try container.encodeIfPresent(created, forKey: .created)

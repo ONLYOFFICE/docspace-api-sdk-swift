@@ -18,7 +18,7 @@ import Foundation
 public struct DownloadRequestItemDto: Sendable, Codable, Hashable {
 
     public var key: DownloadRequestItemDtoKey
-    /** The format the file is converted to before it is packed, as a file extension without a leading dot. */
+    /** The format the file is converted to before it is packed, as a file extension of Latin letters and digits,  such as `pdf`; a leading dot is allowed. */
     public var value: String?
     /** The password that opens the source file, for a file protected with one; a protected file cannot be converted  without it. */
     public var password: String?

@@ -22,17 +22,21 @@ public struct AiEditorToolsCallRequest: Sendable, Codable, Hashable {
     public var arguments: [String: JSONValue]?
     /** Room the call is scoped to. Left out for a portal-wide call. */
     public var entityId: String?
+    /** Knowledge rooms the editor's chat has connected, the same ones it passed to the tools endpoint. They scope the knowledge search: without them that tool is not known here and its call is rejected with 400. Values that are not positive integer ids are skipped, duplicates count once, and only the first 20 are read. */
+    public var knowledgeRoomIds: [AiEditorToolsCallRequestKnowledgeRoomIdsInner]?
 
-    public init(name: String, arguments: [String: JSONValue]? = nil, entityId: String? = nil) {
+    public init(name: String, arguments: [String: JSONValue]? = nil, entityId: String? = nil, knowledgeRoomIds: [AiEditorToolsCallRequestKnowledgeRoomIdsInner]? = nil) {
         self.name = name
         self.arguments = arguments
         self.entityId = entityId
+        self.knowledgeRoomIds = knowledgeRoomIds
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case name
         case arguments
         case entityId
+        case knowledgeRoomIds
     }
 
     // Encodable protocol methods
@@ -42,6 +46,7 @@ public struct AiEditorToolsCallRequest: Sendable, Codable, Hashable {
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(arguments, forKey: .arguments)
         try container.encodeIfPresent(entityId, forKey: .entityId)
+        try container.encodeIfPresent(knowledgeRoomIds, forKey: .knowledgeRoomIds)
     }
 }
 

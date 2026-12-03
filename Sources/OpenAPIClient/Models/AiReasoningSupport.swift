@@ -23,7 +23,7 @@ public struct AiReasoningSupport: Sendable, Codable, Hashable {
     public var canDisable: Bool
     /** Depths the model distinguishes, lowest first. Empty when thinking is an on/off switch with no depth (or the model doesn't think). A level not listed is clamped to the nearest one — see `clampReasoningLevel`. */
     public var depths: [AiReasoningDepth]
-    /** The depth the model runs at when nothing asks for one — what a stored `off` means on a model that cannot be switched off. Known only where a catalogue reports it (OpenRouter's `default_effort`); otherwise `DEFAULT_REASONING_LEVEL` clamped to `depths` is assumed. */
+    /** The depth the model runs at when nothing asks for one — where a newly chosen model starts. Known only where a catalogue reports it (OpenRouter's `default_effort`); otherwise `DEFAULT_REASONING_LEVEL` clamped to `depths` is assumed. */
     public var defaultDepth: AiReasoningDepth?
 
     public init(thinks: Bool, canDisable: Bool, depths: [AiReasoningDepth], defaultDepth: AiReasoningDepth? = nil) {

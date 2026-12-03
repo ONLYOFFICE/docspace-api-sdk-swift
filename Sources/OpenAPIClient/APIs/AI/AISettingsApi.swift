@@ -69,6 +69,108 @@ open class AISettingsApi {
     }
 
     /**
+     Get the document agent settings
+     
+     See also:
+     REST API Reference for aiSettingsGetDocumentAgent Operation
+     https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-document-agent/
+
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: AiSettingsGetDocumentAgent200Response
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func aiSettingsGetDocumentAgent(apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSettingsGetDocumentAgent200Response {
+        return try await aiSettingsGetDocumentAgentWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get the document agent settings
+     
+     See also:
+     REST API Reference for aiSettingsGetDocumentAgent Operation
+     https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-document-agent/
+     
+     - GET /api/2.0/ai/document-agent/settings
+     - Returns the portal's document agent settings, as the Document Agent tab of the portal settings shows them: `enabled` (whether the `document_agent` tool is offered to the chat), `profileId` (the model profile its tasks run on, null for the chat's own model), `reasoning` (`default` for the model's own default, else `off`, `low`, `medium`, `high`, `max`), `maxToolCalls` and `maxFileBytes` (the limits of one task, at most the agent's own ceilings of 150 and 32 MiB), `taskLog` (whether every task leaves its full log as a file) and `taskLogFolderId` (where the logs go, null for next to the task's results). The settings are kept by the DocSpace AI service and proxied from it; a portal that never saved any gets the defaults, and a profile or a log folder that no longer exists comes back as null. Any member of the portal may read them, a guest may not.
+     - API Key:
+       - type: apiKey asc_auth_key 
+       - name: cookieAuth
+     - Bearer Token:
+       - type: http
+       - name: bearerAuth
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<AiSettingsGetDocumentAgent200Response> 
+     */
+    open class func aiSettingsGetDocumentAgentWithRequestBuilder(apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiSettingsGetDocumentAgent200Response> {
+        let localVariablePath = "/api/2.0/ai/document-agent/settings"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AiSettingsGetDocumentAgent200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Get the availability of the plugin agent
+     
+     See also:
+     REST API Reference for aiSettingsGetPluginAgent Operation
+     https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-plugin-agent/
+
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: AiSettingsGetPluginAgent200Response
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func aiSettingsGetPluginAgent(apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSettingsGetPluginAgent200Response {
+        return try await aiSettingsGetPluginAgentWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get the availability of the plugin agent
+     
+     See also:
+     REST API Reference for aiSettingsGetPluginAgent Operation
+     https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-plugin-agent/
+     
+     - GET /api/2.0/ai/plugin-agent
+     - Reports whether the calling user can have a plugin of the portal built in the chat: `available` is true when the installation configures a plugin agent with its plugin skill and the caller is the portal owner or a DocSpace admin, the same condition under which the chat offers the model its `plugin_agent` and `install_plugin` tools. No reason is given for a false: an installation without a plugin agent and a caller who may not use one answer alike. A client reads it before it offers to build a plugin.
+     - API Key:
+       - type: apiKey asc_auth_key 
+       - name: cookieAuth
+     - Bearer Token:
+       - type: http
+       - name: bearerAuth
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<AiSettingsGetPluginAgent200Response> 
+     */
+    open class func aiSettingsGetPluginAgentWithRequestBuilder(apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiSettingsGetPluginAgent200Response> {
+        let localVariablePath = "/api/2.0/ai/plugin-agent"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AiSettingsGetPluginAgent200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get the tool permission mode
      
      See also:
@@ -219,6 +321,58 @@ open class AISettingsApi {
         let localVariableRequestBuilder: RequestBuilder<AiVectorizationSettingsWrapper>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Set the document agent settings
+     
+     See also:
+     REST API Reference for aiSettingsSetDocumentAgent Operation
+     https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-document-agent/
+     - parameter aiSettingsSetDocumentAgentRequest: (body) The portal's document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: AiSettingsSetDocumentAgent200Response
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func aiSettingsSetDocumentAgent(aiSettingsSetDocumentAgentRequest: [String: JSONValue?], apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSettingsSetDocumentAgent200Response {
+        return try await aiSettingsSetDocumentAgentWithRequestBuilder(aiSettingsSetDocumentAgentRequest: aiSettingsSetDocumentAgentRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Set the document agent settings
+     
+     See also:
+     REST API Reference for aiSettingsSetDocumentAgent Operation
+     https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-document-agent/
+     
+     - PUT /api/2.0/ai/document-agent/settings
+     - Replaces the portal's document agent settings and returns the stored result. The whole object is required, every field as `GET api/2.0/ai/document-agent/settings` returns it; a limit above the agent's ceiling, an unknown reasoning level or a missing field is rejected rather than coerced. The DocSpace AI service stores them and checks the rest: the profile has to exist, and the log folder has to be a portal folder (not a third-party one, not in the trash) the caller may create files in. Only a portal administrator may write.
+     - API Key:
+       - type: apiKey asc_auth_key 
+       - name: cookieAuth
+     - Bearer Token:
+       - type: http
+       - name: bearerAuth
+     - parameter aiSettingsSetDocumentAgentRequest: (body) The portal's document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<AiSettingsSetDocumentAgent200Response> 
+     */
+    open class func aiSettingsSetDocumentAgentWithRequestBuilder(aiSettingsSetDocumentAgentRequest: [String: JSONValue?], apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiSettingsSetDocumentAgent200Response> {
+        let localVariablePath = "/api/2.0/ai/document-agent/settings"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: aiSettingsSetDocumentAgentRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AiSettingsSetDocumentAgent200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**

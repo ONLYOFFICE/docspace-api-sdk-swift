@@ -12,7 +12,7 @@ Method | HTTP request | Description
     open class func setTenantDevToolsAccessSettings(tenantDevToolsAccessSettingsRequestDto: TenantDevToolsAccessSettingsRequestDto? = nil, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> TenantDevToolsAccessSettingsWrapper
 ```
 
-Sets whether the portal restricts the `User` role from using the developer tools (API keys, OAuth apps,  webhooks); `RoomAdmin` and `DocSpaceAdmin` are never affected by this setting. Requires Owner or DocSpaceAdmin  (the EditPortalSettings permission). This is a mutating, idempotent, portal-wide call: it applies to every  `User` on the tenant immediately. It returns the saved setting; read the current value at any time from  `GET api/2.0/settings/devtoolsaccess`.
+Sets whether the portal blocks the developer tools for the user type `user`. The tools are API keys, OAuth  apps, and webhooks. Room admins and DocSpace admins keep access. Requires the EditPortalSettings permission,  which the portal owner and DocSpace admins have. Other callers get 403. The call changes data. You can repeat  it with the same body. The change applies to all users immediately. It returns the saved setting.
 
 For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/set-tenant-dev-tools-access-settings/).
 

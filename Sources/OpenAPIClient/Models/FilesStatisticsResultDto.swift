@@ -25,7 +25,7 @@ public struct FilesStatisticsResultDto: Sendable, Codable, Hashable {
     public var archiveUsedSpace: FilesStatisticsFolder?
     /** The space taken by the content of the active rooms, except the form filling rooms, whose content is reported  in `formsUsedSpace`. Archiving a room moves its space to `archiveUsedSpace`. */
     public var roomsUsedSpace: FilesStatisticsFolder?
-    /** The space taken by the content of the AI agents section, which exists only in a portal where the AI agents  feature is active; creating an AI room is not enough to bring the section into being. */
+    /** The space taken by the content of the AI rooms section: the AI agents, knowledge bases and skill sets. It is  absent while the portal has not created the root folder of that section yet. */
     public var aiAgentsUsedSpace: FilesStatisticsFolder?
     /** The space taken by the content of the active form filling rooms, which is kept apart from `roomsUsedSpace`  even though those rooms are listed among the rooms. */
     public var formsUsedSpace: FilesStatisticsFolder?

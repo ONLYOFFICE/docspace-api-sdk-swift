@@ -28,12 +28,14 @@ public struct AuthKeyDto: Sendable, Codable, Hashable {
     public var type: String?
     /** The list of options for select type fields. */
     public var options: [String]?
-    /** The name of another key this field depends on for visibility. */
+    /** The name of another key of the same form this field depends on for visibility; null when the field is always shown. */
     public var dependsOn: String?
-    /** The value of the `dependsOn` key that makes this field visible. */
+    /** The first of `dependsOnValues`, kept for clients that read a single value; null when the field is always shown. */
     public var dependsOnValue: String?
+    /** Every value of the `dependsOn` key that makes this field visible; null when the field is always shown. Read this  list rather than `dependsOnValue`, which holds only its first value. */
+    public var dependsOnValues: [String]?
 
-    public init(name: String?, value: String?, title: String? = nil, type: String? = nil, options: [String]? = nil, dependsOn: String? = nil, dependsOnValue: String? = nil) {
+    public init(name: String?, value: String?, title: String? = nil, type: String? = nil, options: [String]? = nil, dependsOn: String? = nil, dependsOnValue: String? = nil, dependsOnValues: [String]? = nil) {
         self.name = name
         self.value = value
         self.title = title
@@ -41,6 +43,7 @@ public struct AuthKeyDto: Sendable, Codable, Hashable {
         self.options = options
         self.dependsOn = dependsOn
         self.dependsOnValue = dependsOnValue
+        self.dependsOnValues = dependsOnValues
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -51,6 +54,7 @@ public struct AuthKeyDto: Sendable, Codable, Hashable {
         case options
         case dependsOn
         case dependsOnValue
+        case dependsOnValues
     }
 
     // Encodable protocol methods
@@ -64,6 +68,7 @@ public struct AuthKeyDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(options, forKey: .options)
         try container.encodeIfPresent(dependsOn, forKey: .dependsOn)
         try container.encodeIfPresent(dependsOnValue, forKey: .dependsOnValue)
+        try container.encodeIfPresent(dependsOnValues, forKey: .dependsOnValues)
     }
 }
 

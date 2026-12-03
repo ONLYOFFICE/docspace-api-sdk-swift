@@ -25,10 +25,10 @@ open class AIApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-approve-tool-call/
      - parameter aiApproveToolCallRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: AiChatEvent
+     - returns: AiSendWithStream200Response
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func aiApproveToolCall(aiApproveToolCallRequest: AiApproveToolCallRequest, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiChatEvent {
+    open class func aiApproveToolCall(aiApproveToolCallRequest: AiApproveToolCallRequest, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSendWithStream200Response {
         return try await aiApproveToolCallWithRequestBuilder(aiApproveToolCallRequest: aiApproveToolCallRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -49,9 +49,9 @@ open class AIApi {
        - name: bearerAuth
      - parameter aiApproveToolCallRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<AiChatEvent> 
+     - returns: RequestBuilder<AiSendWithStream200Response> 
      */
-    open class func aiApproveToolCallWithRequestBuilder(aiApproveToolCallRequest: AiApproveToolCallRequest, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiChatEvent> {
+    open class func aiApproveToolCallWithRequestBuilder(aiApproveToolCallRequest: AiApproveToolCallRequest, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiSendWithStream200Response> {
         let localVariablePath = "/api/2.0/ai/ai/approve-tool-call"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: aiApproveToolCallRequest, codableHelper: apiConfiguration.codableHelper)
@@ -64,7 +64,7 @@ open class AIApi {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AiChatEvent>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AiSendWithStream200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -77,10 +77,10 @@ open class AIApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-deny-tool-call/
      - parameter aiToolCallData: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: AiChatEvent
+     - returns: AiSendWithStream200Response
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func aiDenyToolCall(aiToolCallData: AiToolCallData, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiChatEvent {
+    open class func aiDenyToolCall(aiToolCallData: AiToolCallData, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSendWithStream200Response {
         return try await aiDenyToolCallWithRequestBuilder(aiToolCallData: aiToolCallData, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -101,9 +101,9 @@ open class AIApi {
        - name: bearerAuth
      - parameter aiToolCallData: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<AiChatEvent> 
+     - returns: RequestBuilder<AiSendWithStream200Response> 
      */
-    open class func aiDenyToolCallWithRequestBuilder(aiToolCallData: AiToolCallData, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiChatEvent> {
+    open class func aiDenyToolCallWithRequestBuilder(aiToolCallData: AiToolCallData, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiSendWithStream200Response> {
         let localVariablePath = "/api/2.0/ai/ai/deny-tool-call"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: aiToolCallData, codableHelper: apiConfiguration.codableHelper)
@@ -116,7 +116,7 @@ open class AIApi {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AiChatEvent>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AiSendWithStream200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -129,10 +129,10 @@ open class AIApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-regenerate-stream/
      - parameter aiRegenerateStreamRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: AiChatEvent
+     - returns: AiSendWithStream200Response
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func aiRegenerateStream(aiRegenerateStreamRequest: AiRegenerateStreamRequest, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiChatEvent {
+    open class func aiRegenerateStream(aiRegenerateStreamRequest: AiRegenerateStreamRequest, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSendWithStream200Response {
         return try await aiRegenerateStreamWithRequestBuilder(aiRegenerateStreamRequest: aiRegenerateStreamRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -144,7 +144,7 @@ open class AIApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-regenerate-stream/
      
      - POST /api/2.0/ai/ai/regenerate-stream
-     - Re-rolls the last assistant reply of an existing thread: every message after the last user message - the previous reply and any tool-call hops - is dropped, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. The dropped messages are gone for good, so this is a destructive operation on the thread's tail rather than a retry that keeps both answers. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+     - Re-rolls the last assistant reply of an existing thread: the previous reply and any tool-call hops after the last user message are replaced, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. A finished previous reply is kept as an earlier version in the new reply's `metadata.custom.replyVersions`, so the user can switch back to it; only the active version is the message's content and the history the model gets next. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
      - API Key:
        - type: apiKey asc_auth_key 
        - name: cookieAuth
@@ -153,9 +153,9 @@ open class AIApi {
        - name: bearerAuth
      - parameter aiRegenerateStreamRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<AiChatEvent> 
+     - returns: RequestBuilder<AiSendWithStream200Response> 
      */
-    open class func aiRegenerateStreamWithRequestBuilder(aiRegenerateStreamRequest: AiRegenerateStreamRequest, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiChatEvent> {
+    open class func aiRegenerateStreamWithRequestBuilder(aiRegenerateStreamRequest: AiRegenerateStreamRequest, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiSendWithStream200Response> {
         let localVariablePath = "/api/2.0/ai/ai/regenerate-stream"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: aiRegenerateStreamRequest, codableHelper: apiConfiguration.codableHelper)
@@ -168,7 +168,7 @@ open class AIApi {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AiChatEvent>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AiSendWithStream200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -248,7 +248,7 @@ open class AIApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-custom/
      
      - POST /api/2.0/ai/ai/send-custom
-     - Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId` when it resolves, otherwise the `Default` assignment slot. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal's own action configuration instead of from the caller.
+     - Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId`, which has to name an existing profile, or the `Default` assignment slot when none is sent. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal's own action configuration instead of from the caller.
      - API Key:
        - type: apiKey asc_auth_key 
        - name: cookieAuth
@@ -285,10 +285,10 @@ open class AIApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-with-stream/
      - parameter aiSendStreamBody: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: AiChatEvent
+     - returns: AiSendWithStream200Response
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func aiSendWithStream(aiSendStreamBody: AiSendStreamBody, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiChatEvent {
+    open class func aiSendWithStream(aiSendStreamBody: AiSendStreamBody, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AiSendWithStream200Response {
         return try await aiSendWithStreamWithRequestBuilder(aiSendStreamBody: aiSendStreamBody, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -309,9 +309,9 @@ open class AIApi {
        - name: bearerAuth
      - parameter aiSendStreamBody: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<AiChatEvent> 
+     - returns: RequestBuilder<AiSendWithStream200Response> 
      */
-    open class func aiSendWithStreamWithRequestBuilder(aiSendStreamBody: AiSendStreamBody, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiChatEvent> {
+    open class func aiSendWithStreamWithRequestBuilder(aiSendStreamBody: AiSendStreamBody, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AiSendWithStream200Response> {
         let localVariablePath = "/api/2.0/ai/ai/send-with-stream"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: aiSendStreamBody, codableHelper: apiConfiguration.codableHelper)
@@ -324,7 +324,7 @@ open class AIApi {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AiChatEvent>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AiSendWithStream200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -352,7 +352,7 @@ open class AIApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-with-stream-open-ai/
      
      - POST /api/2.0/ai/ai/send-with-stream-openai
-     - The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the profile pre-flight are identical, and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Unlike `send-with-stream` it does not reject an empty user message and does not enforce the per-kind attachment cap, so validate both before calling. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+     - The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the checks made before the stream opens are identical - an empty user message, more attachments than the per-kind cap and a new thread that cannot be created are refused the same way - and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project's own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
      - API Key:
        - type: apiKey asc_auth_key 
        - name: cookieAuth

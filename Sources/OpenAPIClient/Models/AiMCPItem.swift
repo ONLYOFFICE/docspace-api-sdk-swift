@@ -31,8 +31,10 @@ public struct AiMCPItem: Sendable, Codable, Hashable {
     public var requireApproval: Bool?
     /** The MCP tool annotations as the server declared them in `tools/list`; never sent to the model. Under the `auto` tool permission mode a tool that cannot destroy anything runs without approval - one annotated `readOnlyHint: true`, or one with an explicit `destructiveHint: false`; a destructive tool, and one with no annotations (the protocol's default is destructive), keeps asking. */
     public var annotations: AiToolAnnotations?
+    /** Hold the model's arguments to `inputSchema` (`strict` of OpenAI and Anthropic tools). Set by the chat action for a closed schema on a profile whose provider takes it. */
+    public var strict: Bool?
 
-    public init(name: String, description: String, inputSchema: JSONValue, enabled: Bool? = nil, serverType: String? = nil, requireApproval: Bool? = nil, annotations: AiToolAnnotations? = nil) {
+    public init(name: String, description: String, inputSchema: JSONValue, enabled: Bool? = nil, serverType: String? = nil, requireApproval: Bool? = nil, annotations: AiToolAnnotations? = nil, strict: Bool? = nil) {
         self.name = name
         self.description = description
         self.inputSchema = inputSchema
@@ -40,6 +42,7 @@ public struct AiMCPItem: Sendable, Codable, Hashable {
         self.serverType = serverType
         self.requireApproval = requireApproval
         self.annotations = annotations
+        self.strict = strict
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -50,6 +53,7 @@ public struct AiMCPItem: Sendable, Codable, Hashable {
         case serverType
         case requireApproval
         case annotations
+        case strict
     }
 
     // Encodable protocol methods
@@ -63,6 +67,7 @@ public struct AiMCPItem: Sendable, Codable, Hashable {
         try container.encodeIfPresent(serverType, forKey: .serverType)
         try container.encodeIfPresent(requireApproval, forKey: .requireApproval)
         try container.encodeIfPresent(annotations, forKey: .annotations)
+        try container.encodeIfPresent(strict, forKey: .strict)
     }
 }
 

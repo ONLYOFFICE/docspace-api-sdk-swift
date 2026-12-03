@@ -17,7 +17,7 @@ import Foundation
 /** The portal two-factor policy: which method is in force, who must pass it, and from where it is waived. */
 public struct TfaRequestDto: Sendable, Codable, Hashable {
 
-    /** The second factor the portal demands. The two methods are mutually exclusive, so switching one on switches  the other off, and any value outside the defined set is read as switching TFA off rather than refused. */
+    /** The second factor the portal demands. */
     public var type: TfaType?
     /** The account the request concerns, by portal user ID. Naming the portal owner is refused unless it is the  caller's own account. Where an operation detaches an authenticator application, the empty GUID and the  caller's own ID both mean the caller. */
     public var id: UUID?

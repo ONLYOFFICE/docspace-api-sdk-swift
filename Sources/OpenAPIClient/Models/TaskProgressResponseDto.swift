@@ -27,13 +27,16 @@ public struct TaskProgressResponseDto: Sendable, Codable, Hashable {
     public var isCompleted: Bool
     /** The state of the job: `Created` while it waits in the queue, `Running` while it works, `Completed` once it has  finished on its own, `Canceled` after a terminate operation, and `Failted` when it stopped on an error, in  which case `error` carries the reason. */
     public var status: DistributedTaskStatus
+    /** The IDs of the private rooms that a data deletion or transfer left with the account it took the data from. An  empty list means that every room moved. The field is absent while the job has not handed the rooms over yet, and  for a job that hands over no rooms. */
+    public var keptPrivateRoomIds: [Int]?
 
-    public init(id: String?, error: String? = nil, percentage: Int, isCompleted: Bool, status: DistributedTaskStatus) {
+    public init(id: String?, error: String? = nil, percentage: Int, isCompleted: Bool, status: DistributedTaskStatus, keptPrivateRoomIds: [Int]? = nil) {
         self.id = id
         self.error = error
         self.percentage = percentage
         self.isCompleted = isCompleted
         self.status = status
+        self.keptPrivateRoomIds = keptPrivateRoomIds
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -42,6 +45,7 @@ public struct TaskProgressResponseDto: Sendable, Codable, Hashable {
         case percentage
         case isCompleted
         case status
+        case keptPrivateRoomIds
     }
 
     // Encodable protocol methods
@@ -53,6 +57,7 @@ public struct TaskProgressResponseDto: Sendable, Codable, Hashable {
         try container.encode(percentage, forKey: .percentage)
         try container.encode(isCompleted, forKey: .isCompleted)
         try container.encode(status, forKey: .status)
+        try container.encodeIfPresent(keptPrivateRoomIds, forKey: .keptPrivateRoomIds)
     }
 }
 
