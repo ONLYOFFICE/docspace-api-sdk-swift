@@ -14,7 +14,7 @@
 //  limitations under the License.
 import Foundation
 
-/** A skill of an Instructions room: a Markdown file in the room root with a YAML frontmatter. */
+/** A skill of a skill set: a Markdown file in the room root with a YAML frontmatter. */
 public struct AiSkillDto: Sendable, Codable, Hashable {
 
     /** ID of the skill file. */

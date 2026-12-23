@@ -153,8 +153,12 @@ public struct FolderDto: Sendable, Codable, Hashable {
     public var originalFormId: Int?
     /** How many AI projects use the room as a source. Every project the room is linked to is counted, the ones the  caller may not read included, so the number can be higher than the list of `GET  api/2.0/files/rooms/{id}/projects` is long. 0 means that no project uses the room. Filled in for a Knowledge  and an Instructions room only: null for every other room type, an AI project included, and for a folder that  is not a room. */
     public var linkedProjectsCount: Int?
+    /** How far the indexing of a Knowledge room's files for AI search has got, taken over all of them: `Failed` when  the indexing of any file failed, otherwise `InProgress` while any file is still being indexed, otherwise  `Completed`. It is the `vectorizationStatus` of the files in the room as `GET api/2.0/files/{folderId}`  returns them, so a file whose indexing stopped without an answer counts as `InProgress`. Null for a Knowledge  room that holds no file queued for indexing, for every other room type and for a folder that is not a room. */
+    public var vectorizationStatus: VectorizationStatus?
+    /** The chat model and the linked Instructions and Knowledge rooms of an AI project. Filled in for an AI project  only: null for every other room type and for a folder that is not a room. */
+    public var aiSummary: AiSummaryDto?
 
-    public init(title: String? = nil, access: FileShare? = nil, sharedBy: EmployeeDto? = nil, ownedBy: EmployeeDto? = nil, shared: Bool? = nil, sharedForUser: Bool? = nil, sharedExternal: Bool? = nil, externalLinksCount: Int? = nil, parentShared: Bool? = nil, shortWebUrl: String? = nil, created: ApiDateTime? = nil, createdBy: EmployeeDto? = nil, updated: ApiDateTime? = nil, autoDelete: ApiDateTime? = nil, rootFolderType: FolderType? = nil, parentRoomType: FolderType? = nil, updatedBy: EmployeeDto? = nil, providerItem: Bool? = nil, providerKey: String? = nil, providerId: Int? = nil, order: String? = nil, isFavorite: Bool? = nil, fileEntryType: FileEntryType? = nil, entryKind: String? = nil, id: Int? = nil, rootFolderId: Int? = nil, originId: Int? = nil, originRoomId: Int? = nil, originTitle: String? = nil, originRoomTitle: String? = nil, canShare: Bool? = nil, shareSettings: FileEntryDtoAllOfShareSettings? = nil, security: FileEntryDtoAllOfSecurity? = nil, availableShareRights: FileEntryDtoAllOfAvailableShareRights? = nil, requestToken: String? = nil, external: Bool? = nil, expirationDate: ApiDateTime? = nil, isLinkExpired: Bool? = nil, assignedMetadataTemplates: [Int]? = nil, hasMetadataFields: Bool? = nil, metadataMatches: [MetadataMatchDto]? = nil, parentId: Int? = nil, filesCount: Int? = nil, foldersCount: Int? = nil, isShareable: Bool? = nil, new: Int? = nil, mute: Bool? = nil, tags: [String]? = nil, logo: LogoDto? = nil, pinned: Bool? = nil, roomType: RoomType? = nil, _private: Bool? = nil, indexing: Bool? = nil, denyDownload: Bool? = nil, lifetime: RoomDataLifetimeDto? = nil, watermark: WatermarkDto? = nil, type: FolderType? = nil, inRoom: Bool? = nil, quotaLimit: Int64? = nil, isCustomQuota: Bool? = nil, usedSpace: Int64? = nil, passwordProtected: Bool? = nil, expired: Bool? = nil, chatSettings: ChatSettingsDto? = nil, rootRoomType: RoomType? = nil, saveFormAsXLSX: Bool? = nil, sendFormToExternalDB: Bool? = nil, originalFormId: Int? = nil, linkedProjectsCount: Int? = nil) {
+    public init(title: String? = nil, access: FileShare? = nil, sharedBy: EmployeeDto? = nil, ownedBy: EmployeeDto? = nil, shared: Bool? = nil, sharedForUser: Bool? = nil, sharedExternal: Bool? = nil, externalLinksCount: Int? = nil, parentShared: Bool? = nil, shortWebUrl: String? = nil, created: ApiDateTime? = nil, createdBy: EmployeeDto? = nil, updated: ApiDateTime? = nil, autoDelete: ApiDateTime? = nil, rootFolderType: FolderType? = nil, parentRoomType: FolderType? = nil, updatedBy: EmployeeDto? = nil, providerItem: Bool? = nil, providerKey: String? = nil, providerId: Int? = nil, order: String? = nil, isFavorite: Bool? = nil, fileEntryType: FileEntryType? = nil, entryKind: String? = nil, id: Int? = nil, rootFolderId: Int? = nil, originId: Int? = nil, originRoomId: Int? = nil, originTitle: String? = nil, originRoomTitle: String? = nil, canShare: Bool? = nil, shareSettings: FileEntryDtoAllOfShareSettings? = nil, security: FileEntryDtoAllOfSecurity? = nil, availableShareRights: FileEntryDtoAllOfAvailableShareRights? = nil, requestToken: String? = nil, external: Bool? = nil, expirationDate: ApiDateTime? = nil, isLinkExpired: Bool? = nil, assignedMetadataTemplates: [Int]? = nil, hasMetadataFields: Bool? = nil, metadataMatches: [MetadataMatchDto]? = nil, parentId: Int? = nil, filesCount: Int? = nil, foldersCount: Int? = nil, isShareable: Bool? = nil, new: Int? = nil, mute: Bool? = nil, tags: [String]? = nil, logo: LogoDto? = nil, pinned: Bool? = nil, roomType: RoomType? = nil, _private: Bool? = nil, indexing: Bool? = nil, denyDownload: Bool? = nil, lifetime: RoomDataLifetimeDto? = nil, watermark: WatermarkDto? = nil, type: FolderType? = nil, inRoom: Bool? = nil, quotaLimit: Int64? = nil, isCustomQuota: Bool? = nil, usedSpace: Int64? = nil, passwordProtected: Bool? = nil, expired: Bool? = nil, chatSettings: ChatSettingsDto? = nil, rootRoomType: RoomType? = nil, saveFormAsXLSX: Bool? = nil, sendFormToExternalDB: Bool? = nil, originalFormId: Int? = nil, linkedProjectsCount: Int? = nil, vectorizationStatus: VectorizationStatus? = nil, aiSummary: AiSummaryDto? = nil) {
         self.title = title
         self.access = access
         self.sharedBy = sharedBy
@@ -224,6 +228,8 @@ public struct FolderDto: Sendable, Codable, Hashable {
         self.sendFormToExternalDB = sendFormToExternalDB
         self.originalFormId = originalFormId
         self.linkedProjectsCount = linkedProjectsCount
+        self.vectorizationStatus = vectorizationStatus
+        self.aiSummary = aiSummary
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -296,6 +302,8 @@ public struct FolderDto: Sendable, Codable, Hashable {
         case sendFormToExternalDB
         case originalFormId
         case linkedProjectsCount
+        case vectorizationStatus
+        case aiSummary
     }
 
     // Encodable protocol methods
@@ -371,6 +379,8 @@ public struct FolderDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(sendFormToExternalDB, forKey: .sendFormToExternalDB)
         try container.encodeIfPresent(originalFormId, forKey: .originalFormId)
         try container.encodeIfPresent(linkedProjectsCount, forKey: .linkedProjectsCount)
+        try container.encodeIfPresent(vectorizationStatus, forKey: .vectorizationStatus)
+        try container.encodeIfPresent(aiSummary, forKey: .aiSummary)
     }
 }
 

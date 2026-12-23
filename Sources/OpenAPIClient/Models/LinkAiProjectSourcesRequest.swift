@@ -14,11 +14,11 @@
 //  limitations under the License.
 import Foundation
 
-/** Rooms to link to the AI project. */
+/** Rooms to link to the AI agent. */
 public struct LinkAiProjectSourcesRequest: Sendable, Codable, Hashable {
 
     public static let roomIdsRule = ArrayRule(minItems: 1, maxItems: 40, uniqueItems: true)
-    /** IDs of the Instructions and Knowledge rooms to link. Each must be an active room the caller can read; rooms already linked are skipped. */
+    /** IDs of the skill sets and knowledge bases to link. Each must be an active room the caller can read; rooms already linked are skipped. */
     public var roomIds: Set<Int>?
 
     public init(roomIds: Set<Int>?) {

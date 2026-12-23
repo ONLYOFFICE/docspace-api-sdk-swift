@@ -14,7 +14,7 @@
 //  limitations under the License.
 import Foundation
 
-/** An Instructions room with its skills. */
+/** A skill set with its skills. */
 public struct AiSkillsRoomDto: Sendable, Codable, Hashable {
 
     /** ID of the room. */

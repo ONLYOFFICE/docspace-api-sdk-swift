@@ -40,7 +40,7 @@ open class PeopleThemeApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/change-portal-theme/
      
      - PUT /api/2.0/people/theme
-     - Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The theme belongs to the account, not  to the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. If the body has no `theme`, the call returns 400. The `theme` field  of `GET api/2.0/people/@self` has the same value.
+     - Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The optional `pluginTheme` sets the  plugin theme drawn over it. A body without `pluginTheme`, or with a blank one, clears the stored plugin theme.  The portal does not check the format of `pluginTheme` or its plugin. The theme belongs to the account, not to  the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. The call returns 400 if `theme` is missing or `pluginTheme` is too  long, even a blank one. The `theme` and `pluginTheme` fields of `GET api/2.0/people/@self` have the same values.
      - BASIC:
        - type: http
        - name: Basic
@@ -105,7 +105,7 @@ open class PeopleThemeApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/get-portal-theme/
      
      - GET /api/2.0/people/theme
-     - Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System`. The `theme` field of `GET api/2.0/people/@self` has  the same value.
+     - Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System` with no `pluginTheme`. The `theme` and `pluginTheme`  fields of `GET api/2.0/people/@self` have the same values.
      - BASIC:
        - type: http
        - name: Basic

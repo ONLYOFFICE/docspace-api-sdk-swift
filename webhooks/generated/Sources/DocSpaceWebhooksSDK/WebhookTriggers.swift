@@ -43,6 +43,14 @@ public enum WebhookTriggers {
         "agent.created": "RoomPayload",
         "agent.updated": "RoomPayload",
         "agent.deleted": "RoomPayload",
+        "skillSet.created": "RoomPayload",
+        "skillSet.updated": "RoomPayload",
+        "skillSet.deleted": "RoomPayload",
+        "skillSet.copied": "RoomPayload",
+        "knowledgeBase.created": "RoomPayload",
+        "knowledgeBase.updated": "RoomPayload",
+        "knowledgeBase.deleted": "RoomPayload",
+        "knowledgeBase.copied": "RoomPayload",
     ]
 
     /// The legacy catch-all: sent only when the server cannot read a stored payload; no typed body.
@@ -104,6 +112,14 @@ public enum WebhookTriggers {
         "agent.created": "RoomDelivery",
         "agent.updated": "RoomDelivery",
         "agent.deleted": "RoomDelivery",
+        "skillSet.created": "RoomDelivery",
+        "skillSet.updated": "RoomDelivery",
+        "skillSet.deleted": "RoomDelivery",
+        "skillSet.copied": "RoomDelivery",
+        "knowledgeBase.created": "RoomDelivery",
+        "knowledgeBase.updated": "RoomDelivery",
+        "knowledgeBase.deleted": "RoomDelivery",
+        "knowledgeBase.copied": "RoomDelivery",
     ]
 
     /// Decodes the whole body with the delivery model of the trigger; nil when the trigger has no typed body.
@@ -335,5 +351,53 @@ public extension WebhookRouter {
     @discardableResult
     func onAgentDeleted(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
         on("agent.deleted", RoomDelivery.self, handler)
+    }
+
+    /// Registers a handler for `skillSet.created`; cancelling the result removes it.
+    @discardableResult
+    func onSkillSetCreated(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
+        on("skillSet.created", RoomDelivery.self, handler)
+    }
+
+    /// Registers a handler for `skillSet.updated`; cancelling the result removes it.
+    @discardableResult
+    func onSkillSetUpdated(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
+        on("skillSet.updated", RoomDelivery.self, handler)
+    }
+
+    /// Registers a handler for `skillSet.deleted`; cancelling the result removes it.
+    @discardableResult
+    func onSkillSetDeleted(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
+        on("skillSet.deleted", RoomDelivery.self, handler)
+    }
+
+    /// Registers a handler for `skillSet.copied`; cancelling the result removes it.
+    @discardableResult
+    func onSkillSetCopied(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
+        on("skillSet.copied", RoomDelivery.self, handler)
+    }
+
+    /// Registers a handler for `knowledgeBase.created`; cancelling the result removes it.
+    @discardableResult
+    func onKnowledgeBaseCreated(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
+        on("knowledgeBase.created", RoomDelivery.self, handler)
+    }
+
+    /// Registers a handler for `knowledgeBase.updated`; cancelling the result removes it.
+    @discardableResult
+    func onKnowledgeBaseUpdated(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
+        on("knowledgeBase.updated", RoomDelivery.self, handler)
+    }
+
+    /// Registers a handler for `knowledgeBase.deleted`; cancelling the result removes it.
+    @discardableResult
+    func onKnowledgeBaseDeleted(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
+        on("knowledgeBase.deleted", RoomDelivery.self, handler)
+    }
+
+    /// Registers a handler for `knowledgeBase.copied`; cancelling the result removes it.
+    @discardableResult
+    func onKnowledgeBaseCopied(_ handler: @escaping @Sendable (RoomDelivery) async throws -> Void) -> WebhookRegistration {
+        on("knowledgeBase.copied", RoomDelivery.self, handler)
     }
 }

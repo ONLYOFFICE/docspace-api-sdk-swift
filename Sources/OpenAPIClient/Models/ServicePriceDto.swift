@@ -37,12 +37,8 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
     public var status: PriceStatus?
     /** The date and time when the price was created. */
     public var created: Date?
-    /** The discount category ID. */
-    public var discountCategoryId: Int?
-    /** The discount category. */
-    public var discountCategory: DiscountCategoryDto?
 
-    public init(id: Int? = nil, accountNumber: Int? = nil, serviceId: Int? = nil, timeUnit: PriceTimeUnit? = nil, costPrice: Double? = nil, extraCharge: Double? = nil, servicePrice: Double? = nil, timeBound: TimeBoundDto? = nil, status: PriceStatus? = nil, created: Date? = nil, discountCategoryId: Int? = nil, discountCategory: DiscountCategoryDto? = nil) {
+    public init(id: Int? = nil, accountNumber: Int? = nil, serviceId: Int? = nil, timeUnit: PriceTimeUnit? = nil, costPrice: Double? = nil, extraCharge: Double? = nil, servicePrice: Double? = nil, timeBound: TimeBoundDto? = nil, status: PriceStatus? = nil, created: Date? = nil) {
         self.id = id
         self.accountNumber = accountNumber
         self.serviceId = serviceId
@@ -53,8 +49,6 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
         self.timeBound = timeBound
         self.status = status
         self.created = created
-        self.discountCategoryId = discountCategoryId
-        self.discountCategory = discountCategory
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -68,8 +62,6 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
         case timeBound
         case status
         case created
-        case discountCategoryId
-        case discountCategory
     }
 
     // Encodable protocol methods
@@ -86,8 +78,6 @@ public struct ServicePriceDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(timeBound, forKey: .timeBound)
         try container.encodeIfPresent(status, forKey: .status)
         try container.encodeIfPresent(created, forKey: .created)
-        try container.encodeIfPresent(discountCategoryId, forKey: .discountCategoryId)
-        try container.encodeIfPresent(discountCategory, forKey: .discountCategory)
     }
 }
 

@@ -17,6 +17,10 @@ import Foundation
 /** Descriptor for a tool exposed by an MCP server. */
 public struct AiMCPItem: Sendable, Codable, Hashable {
 
+    public enum AllowedCallers: String, Sendable, Codable, CaseIterable {
+        case direct = "direct"
+        case programmatic = "programmatic"
+    }
     /** Tool name as registered on the MCP server (e.g. `web_search`, `insert_text`). */
     public var name: String
     /** Human-readable description shown to the AI model and in the tools list UI. */
@@ -33,8 +37,14 @@ public struct AiMCPItem: Sendable, Codable, Hashable {
     public var annotations: AiToolAnnotations?
     /** Hold the model's arguments to `inputSchema` (`strict` of OpenAI and Anthropic tools). Set by the chat action for a closed schema on a profile whose provider takes it. */
     public var strict: Bool?
+    /** Sample arguments of a correct call, each one valid against `inputSchema`. Sent as `input_examples` to a provider that takes them (Anthropic refuses the request when an example does not fit the schema); ignored elsewhere. */
+    public var inputExamples: [JSONValue]?
+    /** Hold the tool back from the model until the provider's own tool search finds it. A source may set it either way to overrule the engine's own choice (every tool of an MCP server); the engine clears it on a profile whose provider cannot load a tool on demand. */
+    public var deferLoading: Bool?
+    /** Who may call the tool: the model itself (`direct`), code it wrote and the provider runs (`programmatic`), or both. Set by the engine when the host switched programmatic tool calling on, for the tools that run without an approval dialog; cleared on a profile whose provider runs no programs. Absent means direct calls only. */
+    public var allowedCallers: [AllowedCallers]?
 
-    public init(name: String, description: String, inputSchema: JSONValue, enabled: Bool? = nil, serverType: String? = nil, requireApproval: Bool? = nil, annotations: AiToolAnnotations? = nil, strict: Bool? = nil) {
+    public init(name: String, description: String, inputSchema: JSONValue, enabled: Bool? = nil, serverType: String? = nil, requireApproval: Bool? = nil, annotations: AiToolAnnotations? = nil, strict: Bool? = nil, inputExamples: [JSONValue]? = nil, deferLoading: Bool? = nil, allowedCallers: [AllowedCallers]? = nil) {
         self.name = name
         self.description = description
         self.inputSchema = inputSchema
@@ -43,6 +53,9 @@ public struct AiMCPItem: Sendable, Codable, Hashable {
         self.requireApproval = requireApproval
         self.annotations = annotations
         self.strict = strict
+        self.inputExamples = inputExamples
+        self.deferLoading = deferLoading
+        self.allowedCallers = allowedCallers
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -54,6 +67,9 @@ public struct AiMCPItem: Sendable, Codable, Hashable {
         case requireApproval
         case annotations
         case strict
+        case inputExamples
+        case deferLoading
+        case allowedCallers
     }
 
     // Encodable protocol methods
@@ -68,6 +84,9 @@ public struct AiMCPItem: Sendable, Codable, Hashable {
         try container.encodeIfPresent(requireApproval, forKey: .requireApproval)
         try container.encodeIfPresent(annotations, forKey: .annotations)
         try container.encodeIfPresent(strict, forKey: .strict)
+        try container.encodeIfPresent(inputExamples, forKey: .inputExamples)
+        try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
+        try container.encodeIfPresent(allowedCallers, forKey: .allowedCallers)
     }
 }
 

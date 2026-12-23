@@ -11,7 +11,7 @@ import Foundation
 public struct WebhookEnvelope: Sendable, Codable, Hashable {
 
     public var event: WebhookEventInfo?
-    /** The user, group, file, folder, room, agent or form submission the event is about. Its schema follows from `event.trigger`: a user.* event carries a user, a file.* event a file, and so on. */
+    /** The user, group, file, folder, room, agent, skill set, knowledge base or form submission the event is about. Its schema follows from `event.trigger`: a user.* event carries a user, a file.* event a file, and so on. */
     public var payload: JSONValue?
     public var webhook: WebhookConfigInfo?
 

@@ -610,7 +610,7 @@ open class PeopleSearchApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/get-search/
      
      - GET /api/2.0/people/@search/{query}
-     - Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. To search in all states, use  `GET api/2.0/people/filter`.
+     - Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. If it is not a group ID, the call returns 400. To  search in all states, use `GET api/2.0/people/filter`.
      - BASIC:
        - type: http
        - name: Basic
@@ -1564,7 +1564,7 @@ open class PeopleSearchApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/search-users-by-status/
      
      - GET /api/2.0/people/status/{status}/search
-     - Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. The list has no  paging, no total, and no fixed order. For a page with a total, use `GET api/2.0/people/filter`.
+     - Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. If it is not a  group ID, the call returns 400. The list has no paging, no total, and no fixed order. For a page with a total,  use `GET api/2.0/people/filter`.
      - BASIC:
        - type: http
        - name: Basic

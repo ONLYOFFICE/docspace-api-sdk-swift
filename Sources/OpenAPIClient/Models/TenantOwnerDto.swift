@@ -14,30 +14,26 @@
 //  limitations under the License.
 import Foundation
 
-/** Represents a discount category applied to the price. */
-public struct DiscountCategoryDto: Sendable, Codable, Hashable {
+/** The owner of a portal. */
+public struct TenantOwnerDto: Sendable, Codable, Hashable {
 
-    /** The discount category unique identifier. */
-    public var id: Int?
-    /** The discount value. */
-    public var valueDiscount: Double?
-    /** The discount category description. */
-    public var description: String?
-    /** The date and time when the discount category was created. */
-    public var created: Date?
+    /** The ID of the account of the portal owner. */
+    public var id: UUID?
+    /** The email address of the portal owner. */
+    public var email: String?
+    /** The name of the portal owner, as the portal shows it. */
+    public var displayName: String?
 
-    public init(id: Int? = nil, valueDiscount: Double? = nil, description: String? = nil, created: Date? = nil) {
+    public init(id: UUID? = nil, email: String? = nil, displayName: String? = nil) {
         self.id = id
-        self.valueDiscount = valueDiscount
-        self.description = description
-        self.created = created
+        self.email = email
+        self.displayName = displayName
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
-        case valueDiscount
-        case description
-        case created
+        case email
+        case displayName
     }
 
     // Encodable protocol methods
@@ -45,12 +41,11 @@ public struct DiscountCategoryDto: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
-        try container.encodeIfPresent(valueDiscount, forKey: .valueDiscount)
-        try container.encodeIfPresent(description, forKey: .description)
-        try container.encodeIfPresent(created, forKey: .created)
+        try container.encodeIfPresent(email, forKey: .email)
+        try container.encodeIfPresent(displayName, forKey: .displayName)
     }
 }
 
 
 @available(iOS 13, tvOS 13, watchOS 6, macOS 10.15, *)
-extension DiscountCategoryDto: Identifiable {}
+extension TenantOwnerDto: Identifiable {}

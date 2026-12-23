@@ -25,7 +25,7 @@ public struct SetWalletTopUpSettingsRequest: Sendable, Codable, Hashable {
     public var minBalance: Int?
     /** The balance a top-up brings the wallet up to, in `currency`. */
     public var upToBalance: Int?
-    /** The three-letter ISO 4217 code both amounts are expressed in; it has to be the currency of the wallet. */
+    /** The three-letter ISO 4217 code both amounts are expressed in: a `currency` of `subAccounts` in  `GET api/2.0/portal/payment/customer/balance`, in the same letter case. */
     public var currency: String?
     /** Accepted for compatibility with earlier clients and not read: the server keeps its own value. */
     public var lowBalanceThreshold: Int?

@@ -18,18 +18,22 @@ import Foundation
 public struct CreateFileRequest: Sendable, Codable, Hashable {
 
     public static let titleRule = StringRule(minLength: 0, maxLength: 165, pattern: nil)
+    public static let formUrlRule = StringRule(minLength: 0, maxLength: 2048, pattern: nil)
     /** The title of the new file. The extension in it decides the format, and one of a known text, spreadsheet or  presentation format is rewritten to the DOCX, XLSX or PPTX of the portal unless `enableExternalExt` says  otherwise; a title with no extension gets DOCX added. */
     public var title: String?
     public var templateId: CreateFileRequestTemplateId?
     /** Whether the extension of the title is kept as it is: `true` stores the title verbatim, `false` rewrites a  known foreign format to the format the portal edits itself. */
     public var enableExternalExt: Bool?
-    /** A template of the template gallery of the installation to copy, named by the identifier the gallery reports for  it; 0 means none. */
+    /** The absolute address of a template file of the template gallery of the installation. It comes from the  gallery's catalog, which names it when a template is picked there. */
+    public var formUrl: String?
+    /** Not used: the id of a template of the template gallery, which older versions took. A value other than 0  returns 400; send the address of the template file in `formUrl` instead. */
     public var formId: Int?
 
-    public init(title: String?, templateId: CreateFileRequestTemplateId? = nil, enableExternalExt: Bool? = nil, formId: Int? = nil) {
+    public init(title: String?, templateId: CreateFileRequestTemplateId? = nil, enableExternalExt: Bool? = nil, formUrl: String? = nil, formId: Int? = nil) {
         self.title = title
         self.templateId = templateId
         self.enableExternalExt = enableExternalExt
+        self.formUrl = formUrl
         self.formId = formId
     }
 
@@ -37,6 +41,7 @@ public struct CreateFileRequest: Sendable, Codable, Hashable {
         case title
         case templateId
         case enableExternalExt
+        case formUrl
         case formId
     }
 
@@ -47,6 +52,7 @@ public struct CreateFileRequest: Sendable, Codable, Hashable {
         try container.encode(title, forKey: .title)
         try container.encodeIfPresent(templateId, forKey: .templateId)
         try container.encodeIfPresent(enableExternalExt, forKey: .enableExternalExt)
+        try container.encodeIfPresent(formUrl, forKey: .formUrl)
         try container.encodeIfPresent(formId, forKey: .formId)
     }
 }

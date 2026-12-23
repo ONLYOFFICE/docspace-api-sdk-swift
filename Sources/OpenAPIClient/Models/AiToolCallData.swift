@@ -17,6 +17,8 @@ import Foundation
 /** Identifies a pending tool call to resume — mirrors the library `ToolCallData` (its serializable fields). */
 public struct AiToolCallData: Sendable, Codable, Hashable {
 
+    public static let queuedMessagesRule = ArrayRule(minItems: nil, maxItems: 20, uniqueItems: false)
+    public static let queueIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[A-Za-z0-9_-]{1,64}$")
     /** Thread the assistant message belongs to. */
     public var threadId: String
     /** Storage id of the assistant message holding the tool call. */
@@ -33,8 +35,12 @@ public struct AiToolCallData: Sendable, Codable, Hashable {
     public var contextEntityId: String?
     /** Session-level profile override for this request only. */
     public var profileId: String?
+    /** The messages the user queued while the reply ran, as they stood when this request left, oldest first. Each is a user message with a client `id` of 1 to 64 letters, digits, `-` or `_`, and text or an attachment within the limit. The round stores them once every tool call of the answer has its result. */
+    public var queuedMessages: [AiThreadMessageLike]?
+    /** Names the round for `POST api/2.0/ai/ai/queue-messages`, which hands it the messages the user queues while it runs. One that a running round of the caller still holds is refused with 409. */
+    public var queueId: String?
 
-    public init(threadId: String, messageId: String, idx: Double, message: AiThreadMessageLike? = nil, actionArgs: AiActionArgs? = nil, entityId: String? = nil, contextEntityId: String? = nil, profileId: String? = nil) {
+    public init(threadId: String, messageId: String, idx: Double, message: AiThreadMessageLike? = nil, actionArgs: AiActionArgs? = nil, entityId: String? = nil, contextEntityId: String? = nil, profileId: String? = nil, queuedMessages: [AiThreadMessageLike]? = nil, queueId: String? = nil) {
         self.threadId = threadId
         self.messageId = messageId
         self.idx = idx
@@ -43,6 +49,8 @@ public struct AiToolCallData: Sendable, Codable, Hashable {
         self.entityId = entityId
         self.contextEntityId = contextEntityId
         self.profileId = profileId
+        self.queuedMessages = queuedMessages
+        self.queueId = queueId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -54,6 +62,8 @@ public struct AiToolCallData: Sendable, Codable, Hashable {
         case entityId
         case contextEntityId
         case profileId
+        case queuedMessages
+        case queueId
     }
 
     // Encodable protocol methods
@@ -68,6 +78,8 @@ public struct AiToolCallData: Sendable, Codable, Hashable {
         try container.encodeIfPresent(entityId, forKey: .entityId)
         try container.encodeIfPresent(contextEntityId, forKey: .contextEntityId)
         try container.encodeIfPresent(profileId, forKey: .profileId)
+        try container.encodeIfPresent(queuedMessages, forKey: .queuedMessages)
+        try container.encodeIfPresent(queueId, forKey: .queueId)
     }
 }
 

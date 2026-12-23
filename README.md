@@ -119,6 +119,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td>Deny tool call</td>
       </tr>
       <tr>
+        <td><a href="docs/AIApi.md#aiqueuemessages"><strong>aiQueueMessages</strong></a></td>
+        <td><strong>POST</strong> /api/2.0/ai/ai/queue-messages</td>
+        <td>Queue messages for a running reply</td>
+      </tr>
+      <tr>
         <td><a href="docs/AIApi.md#airegeneratestream"><strong>aiRegenerateStream</strong></a></td>
         <td><strong>POST</strong> /api/2.0/ai/ai/regenerate-stream</td>
         <td>Regenerate stream</td>
@@ -752,6 +757,96 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
 
 </details>
 <details>
+  <summary>APISystem</summary>
+
+  <table>
+    <tbody>
+      <tr>
+        <th>Method</th>
+        <th>HTTP request</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td colspan="3" style="text-align: center;"><strong>APISystemPortalApi</strong></td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#changestatus"><strong>changeStatus</strong></a></td>
+        <td><strong>PUT</strong> /apisystem/portal/status</td>
+        <td>Change a portal status</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#checkexistingnameportal"><strong>checkExistingNamePortal</strong></a></td>
+        <td><strong>POST</strong> /apisystem/portal/validateportalname</td>
+        <td>Validate the portal name</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#createdocumentserverlicensequotareport"><strong>createDocumentServerLicenseQuotaReport</strong></a></td>
+        <td><strong>POST</strong> /apisystem/portal/licensequota/report</td>
+        <td>Generate the Document Server license quota report</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#getdocumentserverlicensequota"><strong>getDocumentServerLicenseQuota</strong></a></td>
+        <td><strong>GET</strong> /apisystem/portal/licensequota</td>
+        <td>Get an Document Server license quota</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#getportals"><strong>getPortals</strong></a></td>
+        <td><strong>GET</strong> /apisystem/portal/get</td>
+        <td>Get portals</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#provision"><strong>provision</strong></a></td>
+        <td><strong>POST</strong> /apisystem/portal/provision</td>
+        <td>Provision a portal with an OAuth provider</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#register"><strong>register</strong></a></td>
+        <td><strong>POST</strong> /apisystem/portal/register</td>
+        <td>Register a portal</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#registerbyemail"><strong>registerByEmail</strong></a></td>
+        <td><strong>POST</strong> /apisystem/portal/registerbyemail</td>
+        <td>Register a portal by email</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#registerbyoauth"><strong>registerByOAuth</strong></a></td>
+        <td><strong>POST</strong> /apisystem/portal/registerbyoauth</td>
+        <td>Register a portal by OAuth</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#remove"><strong>remove</strong></a></td>
+        <td><strong>DELETE</strong> /apisystem/portal/remove</td>
+        <td>Remove a portal</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemPortalApi.md#signintoportal"><strong>signInToPortal</strong></a></td>
+        <td><strong>POST</strong> /apisystem/portal/signin</td>
+        <td>Sign in to the portal</td>
+      </tr>
+    <tr>
+        <td colspan="3" style="text-align: center;"><strong>APISystemSettingsApi</strong></td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemSettingsApi.md#checkapisystemdomain"><strong>checkApiSystemDomain</strong></a></td>
+        <td><strong>POST</strong> /apisystem/settings/checkdomain</td>
+        <td>Check the domain name</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemSettingsApi.md#getapisystemsettings"><strong>getApiSystemSettings</strong></a></td>
+        <td><strong>GET</strong> /apisystem/settings/get</td>
+        <td>Get settings</td>
+      </tr>
+      <tr>
+        <td><a href="docs/APISystemSettingsApi.md#saveapisystemsettings"><strong>saveApiSystemSettings</strong></a></td>
+        <td><strong>POST</strong> /apisystem/settings/save</td>
+        <td>Save settings</td>
+      </tr>
+    </tbody>
+  </table>
+
+</details>
+<details>
   <summary>ApiKeys</summary>
 
   <table>
@@ -1018,6 +1113,16 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td><a href="docs/DocsApi.md#convertfile"><strong>convertFile</strong></a></td>
         <td><strong>POST</strong> /api/2.0/docs/converter</td>
         <td>Convert a file</td>
+      </tr>
+      <tr>
+        <td><a href="docs/DocsApi.md#fillform"><strong>fillForm</strong></a></td>
+        <td><strong>POST</strong> /api/2.0/docs/fillform</td>
+        <td>Fill a form</td>
+      </tr>
+      <tr>
+        <td><a href="docs/DocsApi.md#getformfields"><strong>getFormFields</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/docs/formfields/{fileId}</td>
+        <td>Get form fields</td>
       </tr>
       <tr>
         <td><a href="docs/DocsApi.md#runbuilderscript"><strong>runBuilderScript</strong></a></td>
@@ -1411,7 +1516,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
       </tr>
       <tr>
         <td><a href="docs/FilesFoldersApi.md#getprivateroomsfolder"><strong>getPrivateRoomsFolder</strong></a></td>
-        <td><strong>GET</strong> /api/2.0/files/@private</td>
+        <td><strong>GET</strong> /api/2.0/files/@encrypted</td>
         <td>Get the private rooms section</td>
       </tr>
       <tr>
@@ -1828,7 +1933,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
       </tr>
       <tr>
         <td><a href="docs/FilesSettingsApi.md#privateroomlinks"><strong>privateRoomLinks</strong></a></td>
-        <td><strong>PUT</strong> /api/2.0/files/settings/external/private</td>
+        <td><strong>PUT</strong> /api/2.0/files/settings/external/encrypted</td>
         <td>Change the private room links setting</td>
       </tr>
       <tr>
@@ -2787,6 +2892,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td>Get the global service limit</td>
       </tr>
       <tr>
+        <td><a href="docs/PortalPaymentApi.md#getopendeposit"><strong>getOpenDeposit</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/portal/payment/deposit/open</td>
+        <td>Get the open top-up status</td>
+      </tr>
+      <tr>
         <td><a href="docs/PortalPaymentApi.md#getparticipantservicelimits"><strong>getParticipantServiceLimits</strong></a></td>
         <td><strong>GET</strong> /api/2.0/portal/payment/servicelimit/participants</td>
         <td>Get the user service limits</td>
@@ -3281,19 +3391,34 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
         <td colspan="3" style="text-align: center;"><strong>RoomsAIApi</strong></td>
       </tr>
       <tr>
+        <td><a href="docs/RoomsAIApi.md#createknowledgebasefromroom"><strong>createKnowledgeBaseFromRoom</strong></a></td>
+        <td><strong>POST</strong> /api/2.0/files/rooms/{id}/knowledgebase</td>
+        <td>Create knowledge base from a room</td>
+      </tr>
+      <tr>
+        <td><a href="docs/RoomsAIApi.md#getknowledgebasecreatingstatus"><strong>getKnowledgeBaseCreatingStatus</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/files/rooms/knowledgebase/status</td>
+        <td>Get the knowledge base creation progress</td>
+      </tr>
+      <tr>
+        <td><a href="docs/RoomsAIApi.md#getknowledgebasesourcesummary"><strong>getKnowledgeBaseSourceSummary</strong></a></td>
+        <td><strong>GET</strong> /api/2.0/files/rooms/{id}/knowledgebase/summary</td>
+        <td>Get the knowledge base source summary</td>
+      </tr>
+      <tr>
         <td><a href="docs/RoomsAIApi.md#getprojectmodel"><strong>getProjectModel</strong></a></td>
         <td><strong>GET</strong> /api/2.0/files/rooms/{id}/model</td>
-        <td>Get the AI project model</td>
+        <td>Get the AI agent model</td>
       </tr>
       <tr>
         <td><a href="docs/RoomsAIApi.md#getprojectsources"><strong>getProjectSources</strong></a></td>
         <td><strong>GET</strong> /api/2.0/files/rooms/{id}/sources</td>
-        <td>Get the AI project sources</td>
+        <td>Get the AI agent sources</td>
       </tr>
       <tr>
         <td><a href="docs/RoomsAIApi.md#getroomprojects"><strong>getRoomProjects</strong></a></td>
         <td><strong>GET</strong> /api/2.0/files/rooms/{id}/projects</td>
-        <td>Get the AI projects of a room</td>
+        <td>Get the AI agents of a room</td>
       </tr>
       <tr>
         <td><a href="docs/RoomsAIApi.md#getroomskills"><strong>getRoomSkills</strong></a></td>
@@ -3303,7 +3428,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
       <tr>
         <td><a href="docs/RoomsAIApi.md#getroomsskills"><strong>getRoomsSkills</strong></a></td>
         <td><strong>GET</strong> /api/2.0/files/rooms/skills</td>
-        <td>Get the skills of Instructions rooms</td>
+        <td>Get the skills of skill sets</td>
       </tr>
       <tr>
         <td><a href="docs/RoomsAIApi.md#getthreadartifacts"><strong>getThreadArtifacts</strong></a></td>
@@ -3318,17 +3443,17 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
       <tr>
         <td><a href="docs/RoomsAIApi.md#linkprojectsources"><strong>linkProjectSources</strong></a></td>
         <td><strong>POST</strong> /api/2.0/files/rooms/{id}/sources</td>
-        <td>Link sources to an AI project</td>
+        <td>Link sources to an AI agent</td>
       </tr>
       <tr>
         <td><a href="docs/RoomsAIApi.md#setprojectmodel"><strong>setProjectModel</strong></a></td>
         <td><strong>PUT</strong> /api/2.0/files/rooms/{id}/model</td>
-        <td>Set the AI project model</td>
+        <td>Set the AI agent model</td>
       </tr>
       <tr>
         <td><a href="docs/RoomsAIApi.md#unlinkprojectsources"><strong>unlinkProjectSources</strong></a></td>
         <td><strong>DELETE</strong> /api/2.0/files/rooms/{id}/sources</td>
-        <td>Unlink sources from an AI project</td>
+        <td>Unlink sources from an AI agent</td>
       </tr>
     <tr>
         <td colspan="3" style="text-align: center;"><strong>RoomsGroupsApi</strong></td>
@@ -4597,6 +4722,9 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.AiPromptsUpdateRequestUpdates](docs/AiPromptsUpdateRequestUpdates.md)
  - [\Models.AiProvider](docs/AiProvider.md)
  - [\Models.AiProviderType](docs/AiProviderType.md)
+ - [\Models.AiQueueMessages200Response](docs/AiQueueMessages200Response.md)
+ - [\Models.AiQueueMessagesRequest](docs/AiQueueMessagesRequest.md)
+ - [\Models.AiQueueMessagesRequestMessagesInner](docs/AiQueueMessagesRequestMessagesInner.md)
  - [\Models.AiReasoningDepth](docs/AiReasoningDepth.md)
  - [\Models.AiReasoningLevel](docs/AiReasoningLevel.md)
  - [\Models.AiReasoningSupport](docs/AiReasoningSupport.md)
@@ -4629,6 +4757,9 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.AiSuccessResponse](docs/AiSuccessResponse.md)
  - [\Models.AiSuggestedQuestion](docs/AiSuggestedQuestion.md)
  - [\Models.AiSuggestedQuestionsResult](docs/AiSuggestedQuestionsResult.md)
+ - [\Models.AiSummaryDto](docs/AiSummaryDto.md)
+ - [\Models.AiSummaryModelDto](docs/AiSummaryModelDto.md)
+ - [\Models.AiSummaryRoomDto](docs/AiSummaryRoomDto.md)
  - [\Models.AiTemplatesInstall200Response](docs/AiTemplatesInstall200Response.md)
  - [\Models.AiTemplatesInstall200ResponseSkillSetsInner](docs/AiTemplatesInstall200ResponseSkillSetsInner.md)
  - [\Models.AiTemplatesInstall400Response](docs/AiTemplatesInstall400Response.md)
@@ -4808,6 +4939,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.CreateFileRequest](docs/CreateFileRequest.md)
  - [\Models.CreateFileRequestTemplateId](docs/CreateFileRequestTemplateId.md)
  - [\Models.CreateFolderRequest](docs/CreateFolderRequest.md)
+ - [\Models.CreateKnowledgeBaseFromRoomRequest](docs/CreateKnowledgeBaseFromRoomRequest.md)
  - [\Models.CreateMetadataTemplateRequestDto](docs/CreateMetadataTemplateRequestDto.md)
  - [\Models.CreateRoomFromTemplateDto](docs/CreateRoomFromTemplateDto.md)
  - [\Models.CreateRoomRequestDto](docs/CreateRoomRequestDto.md)
@@ -4872,7 +5004,6 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.DepositInitiator](docs/DepositInitiator.md)
  - [\Models.DepositReportDto](docs/DepositReportDto.md)
  - [\Models.DepositReportWrapper](docs/DepositReportWrapper.md)
- - [\Models.DiscountCategoryDto](docs/DiscountCategoryDto.md)
  - [\Models.DisplayRequestDto](docs/DisplayRequestDto.md)
  - [\Models.DistributedTaskStatus](docs/DistributedTaskStatus.md)
  - [\Models.DnsSettingsRequestDto](docs/DnsSettingsRequestDto.md)
@@ -4911,6 +5042,9 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.DocumentBuilderTaskWrapper](docs/DocumentBuilderTaskWrapper.md)
  - [\Models.DocumentConfigDto](docs/DocumentConfigDto.md)
  - [\Models.DocumentOptionsDto](docs/DocumentOptionsDto.md)
+ - [\Models.DocumentServerLicenseDto](docs/DocumentServerLicenseDto.md)
+ - [\Models.DomainCheckResponseDto](docs/DomainCheckResponseDto.md)
+ - [\Models.DomainModel](docs/DomainModel.md)
  - [\Models.DomainNameRulesDto](docs/DomainNameRulesDto.md)
  - [\Models.DoubleNullableWrapper](docs/DoubleNullableWrapper.md)
  - [\Models.DoubleWrapper](docs/DoubleWrapper.md)
@@ -5032,6 +5166,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.FilesStatisticsFolder](docs/FilesStatisticsFolder.md)
  - [\Models.FilesStatisticsResultDto](docs/FilesStatisticsResultDto.md)
  - [\Models.FilesStatisticsResultWrapper](docs/FilesStatisticsResultWrapper.md)
+ - [\Models.FillFormRequestDto](docs/FillFormRequestDto.md)
  - [\Models.FillingFormResultDto](docs/FillingFormResultDto.md)
  - [\Models.FillingFormResultWrapper](docs/FillingFormResultWrapper.md)
  - [\Models.FilterType](docs/FilterType.md)
@@ -5049,7 +5184,11 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.FolderMetadataSearch](docs/FolderMetadataSearch.md)
  - [\Models.FolderType](docs/FolderType.md)
  - [\Models.FolderWrapper](docs/FolderWrapper.md)
+ - [\Models.FormFieldDto](docs/FormFieldDto.md)
  - [\Models.FormFieldKeyChangeRequest](docs/FormFieldKeyChangeRequest.md)
+ - [\Models.FormFieldType](docs/FormFieldType.md)
+ - [\Models.FormFieldsDto](docs/FormFieldsDto.md)
+ - [\Models.FormFieldsWrapper](docs/FormFieldsWrapper.md)
  - [\Models.FormFillingManageAction](docs/FormFillingManageAction.md)
  - [\Models.FormFillingStatus](docs/FormFillingStatus.md)
  - [\Models.FormGalleryDto](docs/FormGalleryDto.md)
@@ -5117,6 +5256,16 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.ItemKeyValuePairStringLogoRequestDto](docs/ItemKeyValuePairStringLogoRequestDto.md)
  - [\Models.ItemKeyValuePairStringString](docs/ItemKeyValuePairStringString.md)
  - [\Models.JsonValueWrapper](docs/JsonValueWrapper.md)
+ - [\Models.KnowledgeBaseCreatingStatusArrayWrapper](docs/KnowledgeBaseCreatingStatusArrayWrapper.md)
+ - [\Models.KnowledgeBaseCreatingStatusDto](docs/KnowledgeBaseCreatingStatusDto.md)
+ - [\Models.KnowledgeBaseCreatingStatusWrapper](docs/KnowledgeBaseCreatingStatusWrapper.md)
+ - [\Models.KnowledgeBaseSkipReason](docs/KnowledgeBaseSkipReason.md)
+ - [\Models.KnowledgeBaseSkippedFilesDto](docs/KnowledgeBaseSkippedFilesDto.md)
+ - [\Models.KnowledgeBaseSourceFileDto](docs/KnowledgeBaseSourceFileDto.md)
+ - [\Models.KnowledgeBaseSourceSummaryDto](docs/KnowledgeBaseSourceSummaryDto.md)
+ - [\Models.KnowledgeBaseSourceSummaryWrapper](docs/KnowledgeBaseSourceSummaryWrapper.md)
+ - [\Models.LicenseQuotaReportResponseDto](docs/LicenseQuotaReportResponseDto.md)
+ - [\Models.LicenseQuotaResponseDto](docs/LicenseQuotaResponseDto.md)
  - [\Models.LicensorDetailsArrayWrapper](docs/LicensorDetailsArrayWrapper.md)
  - [\Models.LicensorDetailsDto](docs/LicensorDetailsDto.md)
  - [\Models.LicensorDetailsWrapper](docs/LicensorDetailsWrapper.md)
@@ -5188,6 +5337,10 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.NotificationSettingsWrapper](docs/NotificationSettingsWrapper.md)
  - [\Models.NotificationType](docs/NotificationType.md)
  - [\Models.ObjectArrayWrapper](docs/ObjectArrayWrapper.md)
+ - [\Models.OpenDepositDto](docs/OpenDepositDto.md)
+ - [\Models.OpenDepositItemDto](docs/OpenDepositItemDto.md)
+ - [\Models.OpenDepositStatus](docs/OpenDepositStatus.md)
+ - [\Models.OpenDepositWrapper](docs/OpenDepositWrapper.md)
  - [\Models.OperationDto](docs/OperationDto.md)
  - [\Models.OperationOrderType](docs/OperationOrderType.md)
  - [\Models.OperationSourceDto](docs/OperationSourceDto.md)
@@ -5219,6 +5372,14 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.PermissionsConfigDto](docs/PermissionsConfigDto.md)
  - [\Models.PluginsConfigDto](docs/PluginsConfigDto.md)
  - [\Models.PluginsDto](docs/PluginsDto.md)
+ - [\Models.PortalListResponseDto](docs/PortalListResponseDto.md)
+ - [\Models.PortalNameValidationResponseDto](docs/PortalNameValidationResponseDto.md)
+ - [\Models.PortalRegistrationResponseDto](docs/PortalRegistrationResponseDto.md)
+ - [\Models.PortalRemovalResponseDto](docs/PortalRemovalResponseDto.md)
+ - [\Models.PortalSettingResponseDto](docs/PortalSettingResponseDto.md)
+ - [\Models.PortalSignInLinkDto](docs/PortalSignInLinkDto.md)
+ - [\Models.PortalSignInResponseDto](docs/PortalSignInResponseDto.md)
+ - [\Models.PortalStatusResponseDto](docs/PortalStatusResponseDto.md)
  - [\Models.PortalUserDto](docs/PortalUserDto.md)
  - [\Models.PortalUserWrapper](docs/PortalUserWrapper.md)
  - [\Models.PriceDto](docs/PriceDto.md)
@@ -5235,6 +5396,8 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.ProviderArrayWrapper](docs/ProviderArrayWrapper.md)
  - [\Models.ProviderDto](docs/ProviderDto.md)
  - [\Models.ProviderFilter](docs/ProviderFilter.md)
+ - [\Models.ProvisionPortalRequestDto](docs/ProvisionPortalRequestDto.md)
+ - [\Models.ProvisionProviderDto](docs/ProvisionProviderDto.md)
  - [\Models.QuantityRequestDto](docs/QuantityRequestDto.md)
  - [\Models.QuotaArrayWrapper](docs/QuotaArrayWrapper.md)
  - [\Models.QuotaDto](docs/QuotaDto.md)
@@ -5243,6 +5406,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.QuotaSettingsRequestDto](docs/QuotaSettingsRequestDto.md)
  - [\Models.QuotaSettingsRequestDtoDefaultQuota](docs/QuotaSettingsRequestDtoDefaultQuota.md)
  - [\Models.QuotaState](docs/QuotaState.md)
+ - [\Models.QuotaUsageDto](docs/QuotaUsageDto.md)
  - [\Models.QuotaWrapper](docs/QuotaWrapper.md)
  - [\Models.RecaptchaType](docs/RecaptchaType.md)
  - [\Models.RecentConfigDto](docs/RecentConfigDto.md)
@@ -5323,6 +5487,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.SetRestrictedAiModelsRequestDto](docs/SetRestrictedAiModelsRequestDto.md)
  - [\Models.SetWalletTopUpSettingsRequest](docs/SetWalletTopUpSettingsRequest.md)
  - [\Models.SettingsDto](docs/SettingsDto.md)
+ - [\Models.SettingsModel](docs/SettingsModel.md)
  - [\Models.SettingsRequestDto](docs/SettingsRequestDto.md)
  - [\Models.SettingsWrapper](docs/SettingsWrapper.md)
  - [\Models.ShareFilterType](docs/ShareFilterType.md)
@@ -5400,12 +5565,15 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.TenantDevToolsAccessSettingsWrapper](docs/TenantDevToolsAccessSettingsWrapper.md)
  - [\Models.TenantDto](docs/TenantDto.md)
  - [\Models.TenantIndustry](docs/TenantIndustry.md)
+ - [\Models.TenantModel](docs/TenantModel.md)
+ - [\Models.TenantOwnerDto](docs/TenantOwnerDto.md)
  - [\Models.TenantQuotaDto](docs/TenantQuotaDto.md)
  - [\Models.TenantQuotaFeatureDto](docs/TenantQuotaFeatureDto.md)
  - [\Models.TenantQuotaSettingsDto](docs/TenantQuotaSettingsDto.md)
  - [\Models.TenantQuotaSettingsRequestDto](docs/TenantQuotaSettingsRequestDto.md)
  - [\Models.TenantQuotaSettingsWrapper](docs/TenantQuotaSettingsWrapper.md)
  - [\Models.TenantQuotaWrapper](docs/TenantQuotaWrapper.md)
+ - [\Models.TenantResponseDto](docs/TenantResponseDto.md)
  - [\Models.TenantStatus](docs/TenantStatus.md)
  - [\Models.TenantTrustedDomainsType](docs/TenantTrustedDomainsType.md)
  - [\Models.TenantUserInvitationSettingsDto](docs/TenantUserInvitationSettingsDto.md)
@@ -5417,6 +5585,7 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
  - [\Models.TenantWalletSettingsDto](docs/TenantWalletSettingsDto.md)
  - [\Models.TenantWalletSettingsRequestDto](docs/TenantWalletSettingsRequestDto.md)
  - [\Models.TenantWalletSettingsWrapper](docs/TenantWalletSettingsWrapper.md)
+ - [\Models.TenantWizardSettingsDto](docs/TenantWizardSettingsDto.md)
  - [\Models.TenantWrapper](docs/TenantWrapper.md)
  - [\Models.TerminateRequestDto](docs/TerminateRequestDto.md)
  - [\Models.TfaAppCodeArrayWrapper](docs/TfaAppCodeArrayWrapper.md)

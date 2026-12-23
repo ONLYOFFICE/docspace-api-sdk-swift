@@ -13,8 +13,6 @@ Name | Type | Description | Notes
 **timeBound** | [**TimeBoundDto**](TimeBoundDto.md) | The period the price is effective in. | [optional] 
 **status** | [**PriceStatus**](PriceStatus.md) | The price status. | [optional] 
 **created** | **Date** | The date and time when the price was created. | [optional] 
-**discountCategoryId** | **Int** | The discount category ID. | [optional] 
-**discountCategory** | [**DiscountCategoryDto**](DiscountCategoryDto.md) | The discount category. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

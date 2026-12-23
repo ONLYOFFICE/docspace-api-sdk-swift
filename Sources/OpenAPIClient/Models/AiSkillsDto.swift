@@ -14,7 +14,7 @@
 //  limitations under the License.
 import Foundation
 
-/** Instructions rooms with their skills. */
+/** Skill sets with their skills. */
 public struct AiSkillsDto: Sendable, Codable, Hashable {
 
     /** The rooms, sorted by title. */

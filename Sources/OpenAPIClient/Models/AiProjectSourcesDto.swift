@@ -14,12 +14,12 @@
 //  limitations under the License.
 import Foundation
 
-/** The sources of an AI project: the Instructions and Knowledge rooms linked to it. */
+/** The sources of an AI agent: the skill sets and knowledge bases linked to it. */
 public struct AiProjectSourcesDto: Sendable, Codable, Hashable {
 
-    /** Linked Instructions rooms, sorted by title. */
+    /** Linked skill sets, sorted by title. */
     public var instructionsRooms: [AiProjectSourceDto]?
-    /** Linked Knowledge rooms, sorted by title. */
+    /** Linked knowledge bases, sorted by title. */
     public var knowledgeRooms: [AiProjectSourceDto]?
 
     public init(instructionsRooms: [AiProjectSourceDto]?, knowledgeRooms: [AiProjectSourceDto]?) {

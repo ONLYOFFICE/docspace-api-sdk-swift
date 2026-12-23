@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** The room carried by a room.* webhook, and the AI agent carried by every agent.* webhook.  Carries no logo, watermark, file lifetime, tags or chat settings; read them from &#x60;GET api/2.0/files/rooms/{id}&#x60;. */
+/** The room carried by a room.* webhook, the AI agent carried by every agent.* webhook, the skill set carried by every skillSet.* webhook and the knowledge base carried by every knowledgeBase.* webhook.  Carries no logo, watermark, file lifetime, tags or chat settings; read them from &#x60;GET api/2.0/files/rooms/{id}&#x60;. */
 public struct RoomPayload: Sendable, Codable, Hashable {
 
     public var id: EntryId?
@@ -57,7 +57,7 @@ public struct RoomPayload: Sendable, Codable, Hashable {
     public var denyDownload: Bool?
     /** The room's own quota in bytes, -1 for an explicit \"no limit\". Absent when the room has no quota of its own, so the portal's default room quota applies, if room quotas are on, and absent as well for a subscription whose creator the REST API would not show a room quota to: one who may neither edit the room nor create in it and is not its editor, or, for a room in the archive, may not delete it. Unlike `quotaLimit` of the REST API, it is the stored value whether or not room quotas are turned on and wherever the room lies, the archive included, and it carries no default quota. */
     public var quotaLimit: Int64?
-    /** The space used by the room in bytes. Absent for an AI project when the subscription's creator may not edit it, as the REST API hides it from them: the files of a project belong to the members who added them. */
+    /** The space used by the room in bytes. Absent for an AI agent when the subscription's creator may not edit it, as the REST API hides it from them: the files of an agent belong to the members who added them. */
     public var usedSpace: Int64?
     /** The background colour of the room icon, as a hex RGB code. */
     public var color: String?

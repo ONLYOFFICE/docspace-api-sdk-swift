@@ -85,6 +85,8 @@ public struct EmployeeFullDto: Sendable, Codable, Hashable {
     public var isSSO: Bool?
     /** The user theme settings. */
     public var theme: DarkThemeSettingsType?
+    /** The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Only `GET api/2.0/people/@self` fills it. Null in other answers and when the account uses `theme` alone. */
+    public var pluginTheme: String?
     /** The user quota limit. */
     public var quotaLimit: Int64?
     /** The portal used space of the user. */
@@ -108,7 +110,7 @@ public struct EmployeeFullDto: Sendable, Codable, Hashable {
     /** Indicates whether the user has enabled two-factor authentication (TFA) using an authentication app. */
     public var tfaAppEnabled: Bool?
 
-    public init(id: UUID? = nil, displayName: String? = nil, avatar: String? = nil, avatarOriginal: String? = nil, avatarMax: String? = nil, avatarMedium: String? = nil, avatarSmall: String? = nil, profileUrl: String? = nil, hasAvatar: Bool? = nil, isAnonim: Bool? = nil, firstName: String? = nil, lastName: String? = nil, userName: String? = nil, email: String? = nil, contacts: [Contact]? = nil, status: EmployeeStatus? = nil, activationStatus: EmployeeActivationStatus? = nil, terminated: ApiDateTime? = nil, department: String? = nil, groups: [GroupSummaryDto]? = nil, location: String? = nil, notes: String? = nil, isAdmin: Bool? = nil, isRoomAdmin: Bool? = nil, isLDAP: Bool? = nil, listAdminModules: [String]? = nil, isOwner: Bool? = nil, isVisitor: Bool? = nil, isCollaborator: Bool? = nil, cultureName: String? = nil, mobilePhone: String? = nil, mobilePhoneActivationStatus: MobilePhoneActivationStatus? = nil, isSSO: Bool? = nil, theme: DarkThemeSettingsType? = nil, quotaLimit: Int64? = nil, usedSpace: Double? = nil, shared: Bool? = nil, isCustomQuota: Bool? = nil, aiServicesLimit: UserServiceLimitDto? = nil, loginEventId: Int? = nil, authCookieLifetime: Double? = nil, createdBy: EmployeeDto? = nil, registrationDate: ApiDateTime? = nil, hasPersonalFolder: Bool? = nil, tfaAppEnabled: Bool? = nil) {
+    public init(id: UUID? = nil, displayName: String? = nil, avatar: String? = nil, avatarOriginal: String? = nil, avatarMax: String? = nil, avatarMedium: String? = nil, avatarSmall: String? = nil, profileUrl: String? = nil, hasAvatar: Bool? = nil, isAnonim: Bool? = nil, firstName: String? = nil, lastName: String? = nil, userName: String? = nil, email: String? = nil, contacts: [Contact]? = nil, status: EmployeeStatus? = nil, activationStatus: EmployeeActivationStatus? = nil, terminated: ApiDateTime? = nil, department: String? = nil, groups: [GroupSummaryDto]? = nil, location: String? = nil, notes: String? = nil, isAdmin: Bool? = nil, isRoomAdmin: Bool? = nil, isLDAP: Bool? = nil, listAdminModules: [String]? = nil, isOwner: Bool? = nil, isVisitor: Bool? = nil, isCollaborator: Bool? = nil, cultureName: String? = nil, mobilePhone: String? = nil, mobilePhoneActivationStatus: MobilePhoneActivationStatus? = nil, isSSO: Bool? = nil, theme: DarkThemeSettingsType? = nil, pluginTheme: String? = nil, quotaLimit: Int64? = nil, usedSpace: Double? = nil, shared: Bool? = nil, isCustomQuota: Bool? = nil, aiServicesLimit: UserServiceLimitDto? = nil, loginEventId: Int? = nil, authCookieLifetime: Double? = nil, createdBy: EmployeeDto? = nil, registrationDate: ApiDateTime? = nil, hasPersonalFolder: Bool? = nil, tfaAppEnabled: Bool? = nil) {
         self.id = id
         self.displayName = displayName
         self.avatar = avatar
@@ -143,6 +145,7 @@ public struct EmployeeFullDto: Sendable, Codable, Hashable {
         self.mobilePhoneActivationStatus = mobilePhoneActivationStatus
         self.isSSO = isSSO
         self.theme = theme
+        self.pluginTheme = pluginTheme
         self.quotaLimit = quotaLimit
         self.usedSpace = usedSpace
         self.shared = shared
@@ -191,6 +194,7 @@ public struct EmployeeFullDto: Sendable, Codable, Hashable {
         case mobilePhoneActivationStatus
         case isSSO
         case theme
+        case pluginTheme
         case quotaLimit
         case usedSpace
         case shared
@@ -242,6 +246,7 @@ public struct EmployeeFullDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(mobilePhoneActivationStatus, forKey: .mobilePhoneActivationStatus)
         try container.encodeIfPresent(isSSO, forKey: .isSSO)
         try container.encodeIfPresent(theme, forKey: .theme)
+        try container.encodeIfPresent(pluginTheme, forKey: .pluginTheme)
         try container.encodeIfPresent(quotaLimit, forKey: .quotaLimit)
         try container.encodeIfPresent(usedSpace, forKey: .usedSpace)
         try container.encodeIfPresent(shared, forKey: .shared)

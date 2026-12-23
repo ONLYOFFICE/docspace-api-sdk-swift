@@ -33,6 +33,8 @@ public struct AiChatEvent: Sendable, Codable, Hashable {
     public var message: AiThreadMessageLike?
     /** The storage identifier of that message. */
     public var messageId: String?
+    /** Client `id` of a queued message (see `QueuedMessages`) that was stored: the consumer takes it out of its queue and shows it in the thread. Absent for the round's own `userMessage`. */
+    public var clientMessageId: String?
     /** The zero-based position of the pending tool call within the message. */
     public var idx: Double?
     /** The thread the event belongs to. */
@@ -41,19 +43,23 @@ public struct AiChatEvent: Sendable, Codable, Hashable {
     public var autoAllow: Bool?
     /** The tool is run by the service itself: the client must not run it, only ask for approval (unless `autoAllow`) and approve or deny the call - an approval needs no `result`. */
     public var serverExecuted: Bool?
+    /** Set for the call a round was opened with through `SendStreamInput.seedCall`: no tool list names it, so the consumer runs the host's own function for it, without an approval dialog or tool middleware. */
+    public var hostCall: Bool?
     /** The generated thread title. */
     public var title: String?
     /** The profile that generated the title, when one was used. */
     public var profileId: String?
 
-    public init(type: ModelType, message: AiThreadMessageLike? = nil, messageId: String? = nil, idx: Double? = nil, threadId: String? = nil, autoAllow: Bool? = nil, serverExecuted: Bool? = nil, title: String? = nil, profileId: String? = nil) {
+    public init(type: ModelType, message: AiThreadMessageLike? = nil, messageId: String? = nil, clientMessageId: String? = nil, idx: Double? = nil, threadId: String? = nil, autoAllow: Bool? = nil, serverExecuted: Bool? = nil, hostCall: Bool? = nil, title: String? = nil, profileId: String? = nil) {
         self.type = type
         self.message = message
         self.messageId = messageId
+        self.clientMessageId = clientMessageId
         self.idx = idx
         self.threadId = threadId
         self.autoAllow = autoAllow
         self.serverExecuted = serverExecuted
+        self.hostCall = hostCall
         self.title = title
         self.profileId = profileId
     }
@@ -62,10 +68,12 @@ public struct AiChatEvent: Sendable, Codable, Hashable {
         case type
         case message
         case messageId
+        case clientMessageId
         case idx
         case threadId
         case autoAllow
         case serverExecuted
+        case hostCall
         case title
         case profileId
     }
@@ -77,10 +85,12 @@ public struct AiChatEvent: Sendable, Codable, Hashable {
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(message, forKey: .message)
         try container.encodeIfPresent(messageId, forKey: .messageId)
+        try container.encodeIfPresent(clientMessageId, forKey: .clientMessageId)
         try container.encodeIfPresent(idx, forKey: .idx)
         try container.encodeIfPresent(threadId, forKey: .threadId)
         try container.encodeIfPresent(autoAllow, forKey: .autoAllow)
         try container.encodeIfPresent(serverExecuted, forKey: .serverExecuted)
+        try container.encodeIfPresent(hostCall, forKey: .hostCall)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(profileId, forKey: .profileId)
     }

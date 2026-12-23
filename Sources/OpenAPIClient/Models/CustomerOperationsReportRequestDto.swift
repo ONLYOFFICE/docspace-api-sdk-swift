@@ -25,9 +25,9 @@ public struct CustomerOperationsReportRequestDto: Sendable, Codable, Hashable {
     public var endDate: Date?
     /** The participant whose movements are kept - the account the accounting service records as the cause of a  movement. A movement caused by a portal user carries that user ID here, and one caused by the portal itself  carries the customer name; surrounding whitespace is trimmed, and an omitted value keeps every participant. */
     public var participantName: String?
-    /** Whether movements that add money to the wallet - top-ups, refunds and corrections in the portal's favour -  are kept. Both directions are reported when neither this nor `debit` is given. */
+    /** Whether movements that add money to the wallet - top-ups, bonus credits and corrections in the portal's  favour - are kept. Both directions are reported when neither this nor `debit` is given. */
     public var credit: Bool?
-    /** Whether movements that take money out of the wallet - the charges of the wallet services - are kept. Both  directions are reported when neither this nor `credit` is given. */
+    /** Whether movements that take money out of the wallet - the charges of the wallet services, expired bonuses and  refunds of wallet money to the customer - are kept. Both directions are reported when neither this nor  `credit` is given. */
     public var debit: Bool?
     /** The kind of movement to keep, which says what caused the money to move rather than how it ended. Every kind  is reported when it is omitted. */
     public var type: OperationType?

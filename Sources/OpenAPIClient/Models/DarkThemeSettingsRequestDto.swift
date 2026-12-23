@@ -17,15 +17,20 @@ import Foundation
 /** The theme settings request parameters. */
 public struct DarkThemeSettingsRequestDto: Sendable, Codable, Hashable {
 
+    public static let pluginThemeRule = StringRule(minLength: 0, maxLength: 255, pattern: nil)
     /** The portal theme settings type. */
     public var theme: DarkThemeSettingsType
+    /** The plugin theme to draw over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. */
+    public var pluginTheme: String?
 
-    public init(theme: DarkThemeSettingsType) {
+    public init(theme: DarkThemeSettingsType, pluginTheme: String? = nil) {
         self.theme = theme
+        self.pluginTheme = pluginTheme
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case theme
+        case pluginTheme
     }
 
     // Encodable protocol methods
@@ -33,6 +38,7 @@ public struct DarkThemeSettingsRequestDto: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(theme, forKey: .theme)
+        try container.encodeIfPresent(pluginTheme, forKey: .pluginTheme)
     }
 }
 

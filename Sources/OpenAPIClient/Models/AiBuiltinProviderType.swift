@@ -31,6 +31,7 @@ public enum AiBuiltinProviderType: String, Sendable, Codable, CaseIterable {
     case zhipu = "zhipu"
     case stabilityai = "stabilityai"
     case gpt4all = "gpt4all"
+    case perplexity = "perplexity"
     case onlyoffice = "onlyoffice"
     case external = "external"
 }

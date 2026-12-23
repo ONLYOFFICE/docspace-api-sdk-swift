@@ -19,16 +19,20 @@ public struct DarkThemeSettingsDto: Sendable, Codable, Hashable {
 
     /** The theme type. */
     public var theme: DarkThemeSettingsType?
+    /** The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Null when the account uses `theme` alone. */
+    public var pluginTheme: String?
     /** The last modified date. */
     public var lastModified: Date?
 
-    public init(theme: DarkThemeSettingsType? = nil, lastModified: Date? = nil) {
+    public init(theme: DarkThemeSettingsType? = nil, pluginTheme: String? = nil, lastModified: Date? = nil) {
         self.theme = theme
+        self.pluginTheme = pluginTheme
         self.lastModified = lastModified
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case theme
+        case pluginTheme
         case lastModified
     }
 
@@ -37,6 +41,7 @@ public struct DarkThemeSettingsDto: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(theme, forKey: .theme)
+        try container.encodeIfPresent(pluginTheme, forKey: .pluginTheme)
         try container.encodeIfPresent(lastModified, forKey: .lastModified)
     }
 }

@@ -430,7 +430,7 @@ open class FilesSettingsApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/check-doc-service-url/
      
      - PUT /api/2.0/files/docservice
-     - Changes the ONLYOFFICE Docs connection settings of the portal and checks them on the running Document Server.  An empty address deletes the portal's own value, and the deployment default applies again. The portal adds  `http://` to an address without a scheme. Requires the EditPortalSettings permission, which the portal owner  and DocSpace admins have. Other callers get 403. The call changes data, and you can repeat it with the same  body. The check calls the editor api script, the healthcheck, the converter, the command service, and the  document builder. If one fails, the portal restores all previous settings. Then the call fails. On success,  it returns what `GET api/2.0/files/docservice` returns without `version`. The call returns 400 if an address  cannot be parsed or is an absolute address with a query string. It also returns 400 for a secret without a  header. It also returns 400 for an `http` public address on a portal served over `https`.
+     - Changes the ONLYOFFICE Docs connection settings of the portal and checks them on the running Document Server.  An empty address deletes the portal's own value, and the deployment default applies again. The portal adds  `http://` to an address without a scheme. Requires the EditPortalSettings permission, which the portal owner  and DocSpace admins have. Other callers get 403. The call changes data. You can repeat it with the same  body. The check calls the editor api script, the healthcheck, the converter, the command service, and the  document builder. If one fails, the portal restores all previous settings. The call then returns 502. On success,  it returns what `GET api/2.0/files/docservice` returns without `version`. The call returns 400 if an address  cannot be parsed or is an absolute address with a query string. It also returns 400 for a secret without a  header. It also returns 400 for an `http` public address on a portal served over `https`.
      - BASIC:
        - type: http
        - name: Basic
@@ -1403,7 +1403,7 @@ open class FilesSettingsApi {
      REST API Reference for privateRoomLinks Operation
      https://api.onlyoffice.com/docspace/api-backend/usage-api/private-room-links/
      
-     - PUT /api/2.0/files/settings/external/private
+     - PUT /api/2.0/files/settings/external/encrypted
      - Turns external links of items in private rooms on or off for the whole portal. It returns the value that is now  stored. Requires a DocSpace admin. Other callers get 403. The call changes data, and you can repeat it with the  same body. This setting turns off only these links. While it is off, setting such a link returns 403 and a  stored one opens as an invalid link. The call deletes no link, so turning it on again serves the stored links as  before. To read the value, use the `privateRoomLinks` field of `GET api/2.0/files/settings`.
      - BASIC:
        - type: http
@@ -1429,7 +1429,7 @@ open class FilesSettingsApi {
      - returns: RequestBuilder<BooleanWrapper> 
      */
     open class func privateRoomLinksWithRequestBuilder(displayRequestDto: DisplayRequestDto? = nil, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<BooleanWrapper> {
-        let localVariablePath = "/api/2.0/files/settings/external/private"
+        let localVariablePath = "/api/2.0/files/settings/external/encrypted"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: displayRequestDto, codableHelper: apiConfiguration.codableHelper)
 
@@ -1599,7 +1599,7 @@ open class FilesSettingsApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/set-default-template/
      
      - PUT /api/2.0/files/settings/defaulttemplate
-     - Makes a copy of an existing file the blank for new files of one extension. It returns all blanks after the  change. Requires the EditPortalSettings permission, which the portal owner and DocSpace admins have. Other  callers get 403. The call changes data. Later edits of the original file do not change the blank. The call  deletes the previous custom blank of that extension. So a repeated call makes a new copy and deletes the  previous one. If the extension is not in the built-in template set, the call changes nothing. If the caller  cannot copy the file, the call returns 403. The call returns 400 if `selectedFile` is neither a number nor a  string. It also returns 400 if the file extension is not exactly `fileExtension`, including case. If the file  does not exist, the call returns 404.
+     - Makes a copy of an existing file the blank for new files of one extension. It returns all blanks after the  change. Requires the EditPortalSettings permission, which the portal owner and DocSpace admins have. Other  callers get 403. The call changes data. Later edits of the original file do not change the blank. The call  deletes the previous custom blank of that extension. So a repeated call makes a new copy and deletes the  previous one. If the extension is not in the built-in template set, the call changes nothing. If the caller  cannot copy the file, the call returns 403. The call returns 400 if `selectedFile` is neither a number nor a  string. It also returns 400 for a number that is not a 32-bit integer. It also returns 400 if the file  extension is not exactly `fileExtension`, including case. If the file does not exist, the call returns 404.
      - BASIC:
        - type: http
        - name: Basic

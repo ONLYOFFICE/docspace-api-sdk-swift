@@ -25,7 +25,7 @@ public struct ScheduleDto: Sendable, Codable, Hashable {
     public var cronParams: CronParamsDto
     /** The number of scheduled copies kept. It is null, not 0, when the schedule keeps an unlimited number. */
     public var backupsStored: Int?
-    /** The date and time the schedule last ran at. It is `0001-01-01T00:00:00` until the schedule has run  for the first time. */
+    /** The date and time the schedule last ran at. A run skipped because the paid backup service is not sold  counts too. It is `0001-01-01T00:00:00` until the schedule has run for the first time. */
     public var lastBackupTime: Date
     /** Specifies whether this schedule backs up the whole server instead of one portal. */
     public var dump: Bool

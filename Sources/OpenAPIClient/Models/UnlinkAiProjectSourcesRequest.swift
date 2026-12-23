@@ -14,11 +14,11 @@
 //  limitations under the License.
 import Foundation
 
-/** Rooms to unlink from the AI project. */
+/** Rooms to unlink from the AI agent. */
 public struct UnlinkAiProjectSourcesRequest: Sendable, Codable, Hashable {
 
     public static let roomIdsRule = ArrayRule(minItems: 1, maxItems: 40, uniqueItems: true)
-    /** IDs of the rooms to unlink. IDs that are not linked to the project are ignored. */
+    /** IDs of the rooms to unlink. IDs that are not linked to the agent are ignored. */
     public var roomIds: Set<Int>?
 
     public init(roomIds: Set<Int>?) {

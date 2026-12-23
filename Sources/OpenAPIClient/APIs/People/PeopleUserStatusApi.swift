@@ -40,7 +40,7 @@ open class PeopleUserStatusApi {
      https://api.onlyoffice.com/docspace/api-backend/usage-api/get-by-status/
      
      - GET /api/2.0/people/status/{status}
-     - Returns a page of the accounts with the status from the route, with full profiles. Requires a room admin, a  DocSpace admin, or an admin of the People module. Other callers get 403. The call is read-only. The response has  the total number of matches. If `count` is out of range, the call returns 400. The call filters the accounts by  name and email with `filterValue`. With `filterBy` set to `group`, `filterValue` is also a group ID. The call  then matches that ID against names and emails too, so it usually finds nothing. To filter by group, use  `GET api/2.0/people/filter` with `groupId`. For active accounts only, the same call is `GET api/2.0/people`.
+     - Returns a page of the accounts with the status from the route, with full profiles. Requires a room admin, a  DocSpace admin, or an admin of the People module. Other callers get 403. The call is read-only. The response  has the total number of matches. If `count` is out of range, the call returns 400. The call filters the  accounts by name and email with `filterValue`. If `filterBy` is `group` and `filterValue` is not a group ID,  the call returns 400. The call keeps the members of that group and also matches the ID against names  and emails. So it usually finds nothing. To filter by group, use `GET api/2.0/people/filter` with `groupId`.  For active accounts only, the same call is `GET api/2.0/people`.
      - BASIC:
        - type: http
        - name: Basic
